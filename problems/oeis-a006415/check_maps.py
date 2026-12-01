@@ -99,6 +99,28 @@ def irvine(n):
     return sum(a * comb(n + 4, 4 + i) for i, a in enumerate(terms))
 
 
+def degree_patterns(total, vertices, minimum=2):
+    """All sorted degree multisets with the specified sum and vertex count."""
+    if vertices == 0:
+        if total == 0:
+            yield ()
+        return
+    for first in range(minimum, total // vertices + 1):
+        for rest in degree_patterns(total - first, vertices - 1, first):
+            yield (first,) + rest
+
+
+def direct_rooted_count(n):
+    """Enumerate the original maps, including degree-two vertices, without subdivision."""
+    darts = 2 * (n + 3)
+    total = Fraction()
+    for degrees in degree_patterns(darts, n + 1):
+        _, _, trees, group = kernel_census(degrees)
+        total += Fraction(darts * trees, group)
+    assert total.denominator == 1
+    return total.numerator
+
+
 def main():
     weights = Counter()
     print('degrees, pairings, valid pairings, total spanning trees, centralizer')
@@ -113,6 +135,9 @@ def main():
     # Both sides are polynomials of degree <= 9 over Q. These ten points
     # certify identity for every n, including the small zero-binomial cases.
     assert [count(n) for n in range(10)] == [irvine(n) for n in range(10)]
+    direct = [direct_rooted_count(n) for n in range(4)]
+    assert direct == [count(n) for n in range(4)] == [4, 104, 1020, 6092]
+    print('Direct counts before suppressing degree-two vertices:', direct)
     print('Orbit weights:', sorted(weights.items()))
     print('First eleven terms:', [int(count(n)) for n in range(11)])
 

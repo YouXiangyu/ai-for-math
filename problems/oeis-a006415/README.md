@@ -40,6 +40,8 @@ where $\tau(K)$ counts its spanning trees, including the empty tree when $v=1$.
 
 For $m_d$ vertices of degree $d$, the centralizer of $r$ has order $\prod_d d^{m_d}m_d!$. It accounts for independent cyclic changes of initial dart and permutations of equal-degree vertices. Orbit–stabilizer therefore converts the last two columns into the total of $\tau(K)/|\mathrm{Aut}(K)|$. Grouped by $v=1,2,3,4$, the four weights are $2/3,9,25,55/3$. This census is independent of Irvine's proposed coefficients. [Enumeration code](check_maps.py)
 
+As a separate check of the subdivision step, the script enumerates the original maps directly at $n=0,1,2,3$. Here the fixed vertex cycles may have degree two, and the calculation does not call the subdivision formula. It returns 4, 104, 1,020 and 6,092. Taken with the shape of the formula in step 2, these four counts already determine the four weights: at $n=v-1$, the coefficient $\binom{n+5}{v+4}$ is one, and every higher-vertex term is zero.
+
 **4. Identity.** Set $C_j=\binom{n+5}{j}$. The preceding steps give the count
 
 $$2(n+3)\left(\tfrac23 C_5+9 C_6+25 C_7+\tfrac{55}3 C_8\right).$$
