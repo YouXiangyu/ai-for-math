@@ -1,0 +1,393 @@
+[
+  {
+    "n": 3,
+    "exact_maximum": 2,
+    "candidates": 3,
+    "cases": [
+      {
+        "cycle_type": [
+          1,
+          2
+        ],
+        "optimum_with_identity": 2,
+        "search_nodes": 1
+      }
+    ],
+    "witness": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "n": 4,
+    "exact_maximum": 3,
+    "candidates": 8,
+    "cases": [
+      {
+        "cycle_type": [
+          1,
+          3
+        ],
+        "optimum_with_identity": 3,
+        "search_nodes": 2
+      }
+    ],
+    "witness": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        3,
+        1
+      ],
+      [
+        3,
+        0,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "n": 5,
+    "exact_maximum": 5,
+    "candidates": 45,
+    "cases": [
+      {
+        "cycle_type": [
+          1,
+          2,
+          2
+        ],
+        "optimum_with_identity": 5,
+        "search_nodes": 9
+      },
+      {
+        "cycle_type": [
+          1,
+          4
+        ],
+        "optimum_with_identity": 5,
+        "search_nodes": 9
+      }
+    ],
+    "witness": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        0,
+        2,
+        1,
+        4,
+        3
+      ],
+      [
+        4,
+        1,
+        0,
+        2,
+        3
+      ],
+      [
+        3,
+        0,
+        1,
+        2,
+        4
+      ],
+      [
+        0,
+        4,
+        3,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "n": 6,
+    "exact_maximum": 10,
+    "candidates": 264,
+    "cases": [
+      {
+        "cycle_type": [
+          1,
+          2,
+          3
+        ],
+        "optimum_with_identity": 10,
+        "search_nodes": 99
+      },
+      {
+        "cycle_type": [
+          1,
+          5
+        ],
+        "optimum_with_identity": 10,
+        "search_nodes": 94
+      }
+    ],
+    "witness": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        2,
+        1,
+        4,
+        5,
+        3
+      ],
+      [
+        5,
+        4,
+        2,
+        1,
+        0,
+        3
+      ],
+      [
+        5,
+        2,
+        3,
+        0,
+        4,
+        1
+      ],
+      [
+        4,
+        2,
+        0,
+        1,
+        3,
+        5
+      ],
+      [
+        4,
+        1,
+        5,
+        0,
+        2,
+        3
+      ],
+      [
+        1,
+        5,
+        0,
+        2,
+        4,
+        3
+      ],
+      [
+        1,
+        2,
+        5,
+        3,
+        0,
+        4
+      ],
+      [
+        0,
+        5,
+        3,
+        1,
+        2,
+        4
+      ],
+      [
+        0,
+        4,
+        5,
+        2,
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "n": 7,
+    "exact_maximum": 13,
+    "candidates": 1855,
+    "cases": [
+      {
+        "cycle_type": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "optimum_with_identity": 13,
+        "search_nodes": 187119
+      },
+      {
+        "cycle_type": [
+          1,
+          2,
+          4
+        ],
+        "optimum_with_identity": 13,
+        "search_nodes": 196789
+      },
+      {
+        "cycle_type": [
+          1,
+          3,
+          3
+        ],
+        "optimum_with_identity": 13,
+        "search_nodes": 236832
+      },
+      {
+        "cycle_type": [
+          1,
+          6
+        ],
+        "optimum_with_identity": 13,
+        "search_nodes": 198674
+      }
+    ],
+    "witness": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        2,
+        1,
+        4,
+        3,
+        6,
+        5
+      ],
+      [
+        6,
+        5,
+        2,
+        4,
+        1,
+        3,
+        0
+      ],
+      [
+        6,
+        4,
+        0,
+        1,
+        3,
+        5,
+        2
+      ],
+      [
+        6,
+        1,
+        3,
+        2,
+        0,
+        4,
+        5
+      ],
+      [
+        5,
+        6,
+        2,
+        0,
+        3,
+        4,
+        1
+      ],
+      [
+        5,
+        2,
+        4,
+        1,
+        0,
+        3,
+        6
+      ],
+      [
+        5,
+        1,
+        0,
+        4,
+        6,
+        2,
+        3
+      ],
+      [
+        4,
+        3,
+        2,
+        1,
+        6,
+        0,
+        5
+      ],
+      [
+        2,
+        3,
+        6,
+        4,
+        0,
+        5,
+        1
+      ],
+      [
+        1,
+        4,
+        2,
+        5,
+        0,
+        6,
+        3
+      ],
+      [
+        0,
+        5,
+        6,
+        1,
+        2,
+        4,
+        3
+      ],
+      [
+        0,
+        4,
+        5,
+        2,
+        6,
+        3,
+        1
+      ]
+    ]
+  }
+]
