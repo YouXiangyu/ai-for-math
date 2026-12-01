@@ -20,6 +20,12 @@
 | [三阶平方数幻方](problems/magic-square-of-squares/) | 复核含 0 的勘误，排除中心平方根不超过 10,000 的全部情况。 |
 | [偏序的 1/3–2/3 猜想](problems/one-third-two-thirds/) | 枚举 2 至 7 个元素的 2,443 个非全序同构类，其中 19 个恰好达到边界。 |
 
+## Left to Solve 题目推导
+
+| 项目 | 结果 |
+| --- | --- |
+| [OEIS A006415 · 环面上的树根地图](problems/oeis-a006415/) | 通过五种度数配置的有限枚举，推出所有规模的计数公式。附组合证明、Python 枚举和 Lean 代数核验。 |
+
 ## 如何复算
 
 进入项目文件夹，按该项目 README 中的命令运行。计算脚本使用 Python 3.10 或以上版本。两个 Mathar 项目另外需要 SymPy，可用 `python -m pip install sympy==1.14.0` 安装。
