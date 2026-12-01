@@ -1,0 +1,8 @@
+Lean 4.33.1, Windows x86_64
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+SHA-256 Polynomial.lean c40c12d833c2c9716a25c9e4e708ca6c07c311bd5549a16e9958b3297fad2d78
+
+'LeylandPolynomial.affine_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeylandPolynomial.no_fixed_prime' depends on axioms: [propext, Quot.sound]
+Exit code 0

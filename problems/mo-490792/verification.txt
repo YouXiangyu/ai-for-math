@@ -1,0 +1,9 @@
+Lean 4.33.1, Windows x86_64
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+SHA-256 (Git blob contents, LF) PrimeAvoidance.lean e59ce1667fa2303ed899da898b5d2436e9a8f093e685509aebbb8bf27bc203e9
+
+Local compiler output from the matching proof file, 2026-12-02 Asia/Shanghai
+'LeylandSix.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeylandSix.large_minFac' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0
