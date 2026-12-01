@@ -6,4 +6,6 @@ A386430 的第二项为 $3$。它引用的 A351555 对 **奇素因子** 计数�
 
 使用 Lean 4.33.1、Mathlib v4.33.1，在含有 Mathlib 的 Lake 项目中运行 `lake env lean <本目录>/A386430Check.lean`。文件末尾打印公理依赖。该例使用了上游给出的移位函数定义。[上游许可与署名](../../third-party/left-to-solve/)
 
+[可直接应用的修正版 Lean 题面](oeis-a386430.lean) 保留原作者署名，在成员条件中加入 `Odd p`，并补充来源和约定说明。此版本曾通过 Left to Solve 的本地题面检查，原猜想的证明仍待完成。维护者可在[勘误 #171981](https://github.com/lefttosolve2/open-math-agents/issues/171981) 中审阅。
+
 [返回项目目录](../../README.md)
