@@ -1,0 +1,28 @@
+MO 415350; 2026-12-02 Asia/Shanghai
+GCC 15.2.0 on Windows x86_64; GMP exact mpz_root; independent SymPy 1.14.0
+
+Final complete run
+first_k=1 last_k=10000000 k_count=10000000 divisors=1806377087 cube_residue_survivors=36348000 solutions=0
+
+Disjoint runs using same numerical algorithm
+first_k=1 last_k=30000 k_count=30000 divisors=2329773 cube_residue_survivors=46611 solutions=0
+first_k=30001 last_k=1000000 k_count=970000 divisors=132373792 cube_residue_survivors=2663081 solutions=0
+first_k=1000001 last_k=2000000 k_count=1000000 divisors=160952736 cube_residue_survivors=3239823 solutions=0
+first_k=2000001 last_k=5000000 k_count=3000000 divisors=534991744 cube_residue_survivors=10763549 solutions=0
+first_k=5000001 last_k=10000000 k_count=5000000 divisors=975729042 cube_residue_survivors=19634936 solutions=0
+
+Independent Python vs C++ (identical stdout for each range)
+first_k=1 last_k=30000 k_count=30000 divisors=2329773 cube_residue_survivors=46611 solutions=0
+first_k=1999951 last_k=2000050 k_count=100 divisors=18924 cube_residue_survivors=370 solutions=0
+first_k=2642195 last_k=2642294 k_count=100 divisors=17620 cube_residue_survivors=342 solutions=0
+first_k=4999951 last_k=5000050 k_count=100 divisors=25916 cube_residue_survivors=452 solutions=0
+first_k=9999901 last_k=10000000 k_count=100 divisors=19940 cube_residue_survivors=372 solutions=0
+
+Lean 4.33.1 mathematical criterion
+'CubePlusOne.divisor_criterion' depends on axioms: [propext, Quot.sound]
+Exit code 0
+
+SHA-256 (Git source, LF)
+974891f323bbbca188b3cf1288b6f00b3272d9864d28614b476a97825d34b1cf  search.cpp
+2b182536f69cd9c579de4aa3f106b35154446194b2c7c58b1b418460c12107fc  reference.py
+d5c2b56b123c38e58fb157b62a931b764de18eccc86d24dab157921bb2abb802  DivisorCriterion.lean
