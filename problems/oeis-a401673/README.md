@@ -1,4 +1,16 @@
-# Four straight pieces in a king-grid tiling
+# OEIS A401673 · 恰有四对横竖配对的棋盘
+
+每格与一个相邻格子配对，可以横放、竖放或沿对角线。这里数恰好有四对横放或竖放的情形。作者的公开数表列到 $20\times20$，下文给出偶数边长矩形的计数公式，并列出 $22\times22$、$24\times24$ 和 $26\times26$ 棋盘的这一项计数。
+
+在本目录运行以下命令即可复算。
+
+~~~sh
+python check_diagonals.py --square 11 12 13
+~~~
+
+[返回项目目录](../../README.md)
+
+## Four straight pieces in a king-grid tiling
 
 Dawid Ryłko's A401673 counts perfect matchings of the $2n\times 2n$ king grid by their number of diagonal edges. Each cell belongs to one piece. Diagonal pieces can cross. The entry counts a tiling in its given position, so a rotated copy can be a different tiling. Write $T(n,k)$ for the count with $2k$ diagonal edges. The third coefficient from the top, $T(n,n^2-2)$, counts tilings with exactly four straight edges. [OEIS A401673](https://oeis.org/A401673) · [Definition of domicule tilings](https://oeis.org/A239264)
 

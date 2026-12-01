@@ -1,4 +1,16 @@
-# Eight exact values for reciprocal subset sums
+# Erdős #321 · 互异倒数子集和
+
+从 $1,\ldots,N$ 中选一些分母，使不同子集的倒数和都不相同。例如，$1/2=1/3+1/6$，所以 2、3、6 不能同时入选。下面给出 $N=55,\ldots,62$ 的八个精确最优值，以及达到它们的集合和排除更大集合的证明。
+
+在本目录运行以下命令即可复算。
+
+~~~sh
+python check_erdos321.py
+~~~
+
+[返回项目目录](../../README.md)
+
+## Eight exact values for reciprocal subset sums
 
 Let $R(N)$ be the maximum size of a subset $A$ of $\{1,\ldots,N\}$ for which all $2^{|A|}$ sums of the reciprocals of subsets of $A$ are different. Two equal sums can be cancelled on their intersection, so this is equivalent to requiring that every relation $\sum_{d\in A}\varepsilon_d/d=0$ with $\varepsilon_d\in\{-1,0,1\}$ has all coefficients zero. Call such a set *admissible*.
 

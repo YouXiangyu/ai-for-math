@@ -1,4 +1,16 @@
-# Counting four-way junctions in three-row domino tilings
+# Mathar · 三行骨牌的四砖交点
+
+用 $1\times2$ 骨牌铺满三行棋盘，有多少种铺法恰好出现一个四砖交点？在 $3\times4$ 棋盘上，原论文的表格给出 6 种，式 (16) 却给出 0 种。下面从铺法推导适用于所有长度的修正式，并计算按对称性合并后的交点分布。
+
+在本目录运行以下命令即可复算（使用 SymPy 1.14.0）。
+
+~~~sh
+python check_three_rows.py
+~~~
+
+[返回项目目录](../../README.md)
+
+## Counting four-way junctions in three-row domino tilings
 
 Place unlabelled $1\times2$ dominoes on a $3\times 2n$ rectangle, allowing both orientations and covering each cell exactly once. A *junction* is an interior grid vertex incident with four distinct dominoes. Let $f_{n,t}$ count tilings with $t$ junctions and let $o_{n,t}$ count their classes under the symmetries of the rectangle. In both counts the empty board contributes one. Write $x$ for **half** the length and $y$ for the number of junctions.
 

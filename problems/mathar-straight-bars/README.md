@@ -1,4 +1,16 @@
-# Four-tile junctions in strips tiled by straight bars
+# Mathar · 直条砖的四砖交点
+
+用 $1\times s$ 长条砖铺满 $s\times n$ 的棋盘。原论文式 (36) 预测，$3\times2$ 棋盘上有一种铺法恰有两个四砖交点。但棋盘只容得下两块砖，实际计数为 0。下面给出修正后的公式，并推导任意砖长、棋盘长度和交点数的计数公式。
+
+在本目录运行以下命令即可复算（使用 SymPy 1.14.0）。
+
+~~~sh
+python check_bars.py
+~~~
+
+[返回项目目录](../../README.md)
+
+## Four-tile junctions in strips tiled by straight bars
 
 Let $s\ge2$. Tile an $s\times n$ rectangle with $1\times s$ bars in either orientation. A *junction* is an interior lattice point incident with four different tiles. We give generating functions by width and by junction count, both for tilings in a fixed frame and up to all symmetries of the board. They prove the formulas in Mathar's Conjectures 1, 2, 5, 7, 10, 11, 13, 14, 19 and 20, and give a counterexample and replacement for Conjecture 12. These numbers refer to the author's 2013 preprint. [Mathar, original statements and tables](https://arxiv.org/pdf/1311.6135)
 
