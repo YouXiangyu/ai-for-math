@@ -1,0 +1,8 @@
+{
+  "primepi_before_first": 144449537,
+  "primepi_at_last": 455052511,
+  "independent_prime_count": 310602974,
+  "independently_audited_prime_rows": 149929,
+  "csv_sha256": "ee8c29938ea903bb0a6d97ca802ca95b3eb2d4724b350d1eecb62128e1ffe52f",
+  "all_rows_in_order_prime_and_least_witness_confirmed": true
+}

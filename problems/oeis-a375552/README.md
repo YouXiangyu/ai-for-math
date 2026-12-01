@@ -11,3 +11,5 @@
 在 Lean 4.33.1、Mathlib v4.33.1 的 Lake 项目中运行 `lake env lean <本目录>/A375552PrimeConcatenations.lean`。定理 `forced_composites` 同时允许指定 $B$ 与 $X$。序列定义来自 @max-otc 的站内形式化。[完整 Lean 文件](A375552PrimeConcatenations.lean) · [上游定义](https://github.com/lefttosolve2/open-math-agents/blob/84d4e2c9f94e55f667dfeb9fff4cee2f653f993b/statements/oeis-a375552.lean) · [上游许可](../../third-party/left-to-solve/)
 
 [返回项目目录](../../README.md)
+
+强化版还形式化了另一个条件结论：只假定两条线性型的 Dickson 猜想，就可推出最小见证无界及数列的单射性。给定 $B$，将一个较大的新候选 $q$ 选在适当的剩余类，再同时使输入 $p$ 和它的目标拼接为素数。Lean 定理为 `unbounded_of_dickson` 和 `injective_of_dickson`。此外，对每个给定素数 $q\notin\{2,5\}$，可以分别为各个更小候选选取辅助素数，证明在同一猜想下 $q$ 本身会作为最小候选出现。最后这条强化在下列文字证明中给出，尚未完成 Lean 核验。[逐个指定候选的证明](PRESCRIBED.md)

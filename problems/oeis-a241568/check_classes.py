@@ -18,6 +18,16 @@ def fibonacci_upto(limit):
         a, b = b, a + b
 
 
+def primes_upto(limit):
+    flags = bytearray(b'\x01') * (limit + 1)
+    flags[:2] = b'\x00\x00'
+    for p in range(2, isqrt(limit) + 1):
+        if flags[p]:
+            first = p * p
+            flags[first::p] = b'\x00' * (1 + (limit - first) // p)
+    return (p for p, flag in enumerate(flags) if flag)
+
+
 def main():
     factors = [(3, 7), (5, 11), (89,), (233,), (13, 29), (3, 7, 47), (1597,)]
     fibonacci = set(fibonacci_upto(1597))
@@ -49,6 +59,22 @@ def main():
     print('Old classes modulo 1560:', old_classes)
     print('Expanded modulus, old lifts, surviving classes:', modulus, total, remaining)
     print('Small prime and Fibonacci witness:', list(witnesses.items()))
+    tested = in_old = 0
+    survivors = {}
+    for p in primes_upto(1_000_000):
+        if p <= 3194:
+            continue
+        tested += 1
+        if not old_class(p):
+            continue
+        in_old += 1
+        if all(pow(prod(row), (p - 1) // 2, p) == 1 for row in factors):
+            survivors[p] = next(f for f in fibonacci_upto((p - 1) // 2)
+                                if pow(f, (p - 1) // 2, p) == p - 1)
+    assert (tested, in_old, len(survivors)) == (78046, 4798, 23)
+    print('Primes in (3194, 10^6], old candidates, seven-test survivors:',
+          tested, in_old, len(survivors))
+    print('Surviving primes with further witnesses:', sorted(survivors.items()))
 
 
 if __name__ == '__main__':

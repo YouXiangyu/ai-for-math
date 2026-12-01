@@ -1,0 +1,61 @@
+{
+  "first": 3000000000,
+  "last_verified": 10000000000,
+  "requested_last": 10000000000,
+  "segments": 1096,
+  "all_primes": 310602974,
+  "old_survivors": 19409240,
+  "new_survivors": 149929,
+  "resolved_by_old_classes": 291193734,
+  "resolved_by_seven_characters": 19259311,
+  "euler_verified_residual_witnesses": 149929,
+  "least_witness_index_frequencies": {
+    "9": 75849,
+    "15": 37629,
+    "18": 18576,
+    "19": 8904,
+    "20": 4553,
+    "21": 2274,
+    "22": 1096,
+    "23": 533,
+    "24": 281,
+    "25": 113,
+    "26": 71,
+    "27": 28,
+    "28": 9,
+    "29": 7,
+    "30": 3,
+    "31": 1,
+    "32": 1,
+    "33": 1
+  },
+  "first_residual_examples": [
+    [
+      3000045889,
+      9,
+      34
+    ],
+    [
+      3000079871,
+      18,
+      2584
+    ],
+    [
+      3000090551,
+      19,
+      4181
+    ],
+    [
+      3000107711,
+      9,
+      34
+    ],
+    [
+      3000135961,
+      18,
+      2584
+    ]
+  ],
+  "csv_sha256": "ee8c29938ea903bb0a6d97ca802ca95b3eb2d4724b350d1eecb62128e1ffe52f",
+  "seconds": 46.45
+}
