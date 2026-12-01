@@ -1,0 +1,72 @@
+N 134217728 B 4194304 blocks 32 modulus 2013265921
+stored transform 1/32
+stored transform 2/32
+stored transform 3/32
+stored transform 4/32
+stored transform 5/32
+stored transform 6/32
+stored transform 7/32
+stored transform 8/32
+stored transform 9/32
+stored transform 10/32
+stored transform 11/32
+stored transform 12/32
+stored transform 13/32
+stored transform 14/32
+stored transform 15/32
+stored transform 16/32
+stored transform 17/32
+stored transform 18/32
+stored transform 19/32
+stored transform 20/32
+stored transform 21/32
+stored transform 22/32
+stored transform 23/32
+stored transform 24/32
+stored transform 25/32
+stored transform 26/32
+stored transform 27/32
+stored transform 28/32
+stored transform 29/32
+stored transform 30/32
+stored transform 31/32
+stored transform 32/32
+direct 12345 532
+direct 1000000 9720
+block_end_k 4194302 checked adjacent_equal triple_equal min_spread at counts 4194291 1224 0 1 12 3 3 2 hash 5981e737be048d4d
+block_end_k 8388606 checked adjacent_equal triple_equal min_spread at counts 4194304 349 0 12874 4412044 39579 39246 52120 hash 1f775897ef667f72
+block_end_k 12582910 checked adjacent_equal triple_equal min_spread at counts 4194304 263 0 23638 9227140 75334 76168 98972 hash c97fc7872bc37e7
+block_end_k 16777214 checked adjacent_equal triple_equal min_spread at counts 4194304 201 0 34182 13094080 100423 99796 133978 hash 5a0e3172dbb7180b
+block_end_k 20971518 checked adjacent_equal triple_equal min_spread at counts 4194304 212 0 42592 18454280 138672 181264 139286 hash 4703dce089b591be
+block_end_k 25165822 checked adjacent_equal triple_equal min_spread at counts 4194304 166 0 51792 21163910 158107 204576 152784 hash 5d6b5dfb608a7cc8
+block_end_k 29360126 checked adjacent_equal triple_equal min_spread at counts 4194304 162 0 64020 25637479 178683 179596 242703 hash 860afd6c41ae7b7b
+block_end_k 33554430 checked adjacent_equal triple_equal min_spread at counts 4194304 109 0 72622 29647540 202746 205928 275368 hash 1aaa84d82e24e4aa
+block_end_k 37748734 checked adjacent_equal triple_equal min_spread at counts 4194304 123 0 80070 33766369 229157 235536 309227 hash dcd607de7698f68d
+block_end_k 41943038 checked adjacent_equal triple_equal min_spread at counts 4194304 109 0 82361 38722684 269080 270186 351441 hash 5852e4d65a6b55fb
+block_end_k 46137342 checked adjacent_equal triple_equal min_spread at counts 4194304 128 0 95699 43512469 299927 290531 386230 hash ff4789c21cc2dc7
+block_end_k 50331646 checked adjacent_equal triple_equal min_spread at counts 4194304 94 0 102752 49443548 330646 433398 340701 hash 55379cdaed176826
+block_end_k 54525950 checked adjacent_equal triple_equal min_spread at counts 4194304 111 0 113234 50719669 338031 329795 443029 hash b0572ffa0542578d
+block_end_k 58720254 checked adjacent_equal triple_equal min_spread at counts 4194304 84 0 118926 57940518 498142 382391 379216 hash 6ba0d1c719945749
+block_end_k 62914558 checked adjacent_equal triple_equal min_spread at counts 4194304 92 0 127594 61037975 400135 521293 393699 hash 4fd518a9667d3ba0
+direct 67108862 294517
+block_end_k 67108862 checked adjacent_equal triple_equal min_spread at counts 4194304 88 0 130129 63124059 537541 407412 413791 hash 7f3e55b53749f217
+block_end_k 71303166 checked adjacent_equal triple_equal min_spread at counts 4194304 84 0 128573 68332263 577210 448637 450747 hash 4b27dd4b966baf32
+block_end_k 75497470 checked adjacent_equal triple_equal min_spread at counts 4194304 85 0 148175 71909200 456267 462518 604442 hash b65c2f7947b1e9b
+block_end_k 79691774 checked adjacent_equal triple_equal min_spread at counts 4194304 74 0 150506 77445368 496724 647230 499334 hash 922357a1ac0dfc86
+block_end_k 83886078 checked adjacent_equal triple_equal min_spread at counts 4194304 81 0 159020 80478034 507737 523126 666757 hash b4c83fc2b8d6c73
+block_end_k 88080382 checked adjacent_equal triple_equal min_spread at counts 4194304 79 0 177347 84186738 695581 529508 518234 hash 26ac54c290b6bce9
+block_end_k 92274686 checked adjacent_equal triple_equal min_spread at counts 4194304 71 0 181545 91201955 562719 744264 564215 hash 2b4e4bfb363639e1
+block_end_k 96468990 checked adjacent_equal triple_equal min_spread at counts 4194304 64 0 181913 95757738 777665 595752 604860 hash f753da61d11fc45d
+block_end_k 100663294 checked adjacent_equal triple_equal min_spread at counts 4194304 69 0 201217 97431334 589270 649299 790487 hash b43b3a989ce351a5
+block_end_k 104857598 checked adjacent_equal triple_equal min_spread at counts 4194304 65 0 205924 102319294 621455 636684 827379 hash 9c5148e0b1cb02d2
+block_end_k 109051902 checked adjacent_equal triple_equal min_spread at counts 4194304 86 0 202314 105785405 652976 851793 649479 hash a0df8bfb63641182
+block_end_k 113246206 checked adjacent_equal triple_equal min_spread at counts 4194304 59 0 218455 110601335 672469 885534 667079 hash a61aa388761f8e88
+block_end_k 117440510 checked adjacent_equal triple_equal min_spread at counts 4194304 64 0 219488 115923730 704400 715582 923888 hash 9d914fb952522d21
+block_end_k 121634814 checked adjacent_equal triple_equal min_spread at counts 4194304 56 0 228991 117855099 935742 733992 706751 hash 8f26aa1f724adff8
+block_end_k 125829118 checked adjacent_equal triple_equal min_spread at counts 4194304 54 0 247910 123215454 973452 748218 725542 hash 201e89f86523a76e
+block_end_k 130023422 checked adjacent_equal triple_equal min_spread at counts 4194304 50 0 228159 127007153 771631 999790 773125 hash 2285fbe7f3489be7
+direct 134217728 525236
+block_end_k 134217726 checked adjacent_equal triple_equal min_spread at counts 4194304 68 0 242589 130473264 1024563 781974 803596 hash 60a7ce2e65e956dc
+overlap 67108851 3515 0 1 12 3 3 2
+extension 67108864 1109 0 128573 68332263 577210 448637 450747
+all 134217715 4624 0 1 12 3 3 2 hash 60a7ce2e65e956dc
