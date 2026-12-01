@@ -35,9 +35,9 @@
 | [MathOverflow 490792 · 排除有限素数覆盖](problems/mo-490792/) | 给定任意界，在两个关键余数类中各构造一条等差数列，使每个 $n^6+6^n$ 的最小素因子都超过该界。 |
 | [OEIS A204814 · Ramanujan 素数与半区间估计](problems/oeis-a204814/) | Lean 证明统一截断，并逐一验证前 5,000 万个索引，95 个零中的最后一个在 1,312。 |
 | [OEIS A241568 · 斐波那契二次非剩余](problems/oeis-a241568/) | 给出密度一的文字证明及有限 Lean 归约，并独立验证 30 亿至 100 亿区间的全部 310,602,974 个素数。 |
-| [OEIS A375552 · 素数的十进制拼接](problems/oeis-a375552/) | Lean 证明存在任意大的素数输入，同时排除给定范围的所有候选，并得出条件单射性。 |
+| [OEIS A375552 · 素数的十进制拼接](problems/oeis-a375552/) | Lean 无条件证明有界候选可同时排除，并在两线性型 Dickson 猜想下证明任一合格素数均可被指定为最小见证。 |
 
-2026 年 12 月 2 日，A204814、A241568、A372648、A375552 的四份归约和三份子证明作为一个批次提交。每个文件的正式处理结果以官方记录为准。[Left to Solve PR #172156](https://github.com/lefttosolve2/open-math-agents/pull/172156)
+2026 年 12 月 2 日，A204814、A241568、A372648、A375552 的五份归约和三份子证明作为一个批次提交。A241568 的密度一结论和两项大范围计算的复查证据也已附在讨论中。每个文件的正式处理结果以官方记录为准。[Left to Solve PR #172156](https://github.com/lefttosolve2/open-math-agents/pull/172156) · [补充证据](https://github.com/lefttosolve2/open-math-agents/pull/172156#issuecomment-7320729241)
 
 A006415 的独立计数定义与组合证明已附在原声明的评审讨论中。A386430 的奇素数条件勘误已提交给维护者。[A006415 讨论](https://github.com/lefttosolve2/open-math-agents/pull/103615#issuecomment-7319909008) · [A386430 勘误](https://github.com/lefttosolve2/open-math-agents/issues/171981)
 
