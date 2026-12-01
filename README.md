@@ -42,7 +42,7 @@ A006415 的独立计数定义与组合证明已附在原声明的评审讨论中
 
 ## 如何复算
 
-进入项目文件夹，按该项目 README 中的命令运行。计算脚本使用 Python 3.10 或以上版本。两个 Mathar 项目另外需要 SymPy，可用 `python -m pip install sympy==1.14.0` 安装。
+每个题目的 README 说明复算命令和所需版本。两个 Mathar 项目使用 SymPy。Left to Solve 项目的 Lean 证明使用 Lean 4.33.1 和 Mathlib v4.33.1；大范围数值验证另有 C++17、Python、NumPy 或 SymPy 的运行入口。
 
 ## 题目来源
 

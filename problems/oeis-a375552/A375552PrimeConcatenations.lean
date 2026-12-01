@@ -1,3 +1,5 @@
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Ring
@@ -10,21 +12,22 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 
 /-!
-# First occurrences of the least prime concatenation witnesses
+# Prime concatenation witnesses in A375552 and A375553
 
-For each prime input p, consider primes q such that the decimal concatenation
-of p+q and q is prime. For any bound B, there are arbitrarily large prime p
-for which every prime q ≤ B fails. Consequently, if each prime p has some
-witness, the least witnesses take unboundedly many values. Prepending 2 and 5
-to their first-occurrence list therefore gives an injective sequence.
+Assuming the two-form case of Dickson's conjecture, every prime q other
+than 2 and 5 occurs as the least witness at arbitrarily large prime inputs.
+The resulting first-occurrence list, with 2 and 5 prepended, is injective
+and contains all primes. Because the official definition assigns zero to an
+empty search, the full permutation claim under Dickson is equivalent to the
+existence of a witness at each individual prime input.
 
-A final theorem derives injectivity from the two-form Dickson conjecture alone, even if individual searches can fail. This file also proves the unconditional exclusion
-lemma. Existence for every prime input and surjectivity onto the primes
-remain open.
+Without Dickson, all candidates below any prescribed bound can still be
+excluded at arbitrarily large prime inputs. The modular separation lemma
+for two fixed candidate values is unconditional as well.
 
 * OEIS A375552: https://oeis.org/A375552
 * OEIS A375553: https://oeis.org/A375553
-* Sequence definitions: the Left to Solve formalization by @max-otc.
+* Definitions: the Left to Solve statement by @max-otc.
 * Proof: YouXiangyu, assisted by Codex (GPT-6.2 Astra).
 -/
 
@@ -357,3 +360,243 @@ end A375552Dickson
 
 #print axioms A375552Dickson.unbounded_of_dickson
 #print axioms A375552Dickson.injective_of_dickson
+namespace A375552Isolation
+
+open OMA.S_oeis_a375552
+
+private def radix (v : ℕ) : ℕ := 10 ^ (Nat.digits 10 v).length
+private def constant (v : ℕ) : ℕ := (radix v + 1) * v
+
+private theorem positive_radix (v : ℕ) : 0 < radix v := by
+  dsimp [radix]; positivity
+
+private theorem determinant_pos {v q : ℕ} (h : v < q) :
+    radix q * constant v < radix v * constant q := by
+  have hd : v < radix v := Nat.lt_base_pow_length_digits (by decide : 1 < 10)
+  have hq := positive_radix q
+  have hv := positive_radix v
+  calc
+    radix q * constant v = radix q * (radix v * v + v) := by unfold constant; ring
+    _ < radix q * (radix v * (v + 1)) := by
+      apply Nat.mul_lt_mul_of_pos_left _ hq
+      rw [Nat.mul_add, Nat.mul_one]
+      omega
+    _ ≤ radix q * (radix v * q) :=
+      Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ h)
+    _ < radix v * constant q := by
+      have hp : 0 < radix v * q := Nat.mul_pos hv (by omega)
+      unfold constant
+      nlinarith
+
+/-- A single modular constraint can forbid candidate v without imposing a
+prime divisor on the input or the prescribed target concatenation at q.
+The auxiliary prime may exceed any chosen bound, so constraints for
+different v can use pairwise distinct moduli. -/
+theorem separate_candidates {v q : ℕ} (hv : 0 < v) (hvq : v < q) (X : ℕ) :
+    ∃ r t : ℕ, r.Prime ∧ X < r ∧ r ∣ cat (t+v) v ∧ ¬r ∣ t ∧ ¬r ∣ cat (t+q) q := by
+  let a := radix v
+  let b := constant v
+  let c := radix q
+  let d := constant q
+  have ha : 0 < a := positive_radix v
+  have hb : 0 < b := by dsimp [b,constant]; positivity
+  have delta : c*b < a*d := determinant_pos hvq
+  obtain ⟨r,hr,hp⟩ := Nat.exists_infinite_primes (X+a*d+c*b+b+a+2)
+  let : Fact r.Prime := ⟨hp⟩
+  have az : (a : ZMod r) ≠ 0 := by
+    intro h
+    have := Nat.le_of_dvd ha ((ZMod.natCast_eq_zero_iff _ _).mp h)
+    omega
+  have bz : (b : ZMod r) ≠ 0 := by
+    intro h
+    have := Nat.le_of_dvd hb ((ZMod.natCast_eq_zero_iff _ _).mp h)
+    omega
+  let t : ZMod r := -(b : ZMod r) / a
+  have elim : (a : ZMod r)*t+b=0 := by dsimp [t]; field_simp; ring
+  have ev (k : ℕ) : (cat (t.val+k) k : ZMod r) = (radix k : ZMod r)*t+constant k := by
+    simp only [cat,radix,constant,Nat.cast_add,Nat.cast_mul,Nat.cast_pow,
+      Nat.cast_one,Nat.cast_ofNat,ZMod.natCast_zmod_val]
+    ring
+  refine ⟨r,t.val,hp,by omega,(ZMod.natCast_eq_zero_iff _ _).mp (by rw [ev]; exact elim),?_,?_⟩
+  · intro h
+    have ht := (ZMod.natCast_eq_zero_iff _ _).mpr h
+    rw [ZMod.natCast_zmod_val] at ht
+    have hb0 : (b : ZMod r) = 0 := by simpa [ht] using elim
+    exact bz hb0
+  · intro h
+    have hzero := (ZMod.natCast_eq_zero_iff _ _).mpr h
+    rw [ev] at hzero
+    change (c : ZMod r)*t+d=0 at hzero
+    have he : ((a*d : ℕ) : ZMod r) = ((c*b : ℕ) : ZMod r) := by
+      push_cast
+      linear_combination (a : ZMod r)*hzero - (c : ZMod r)*elim
+    have heNat := ((ZMod.natCast_eq_natCast_iff _ _ _).mp he).eq_of_lt_of_lt
+      (show a*d < r by omega) (show c*b < r by omega)
+    omega
+
+end A375552Isolation
+
+#print axioms A375552Isolation.separate_candidates
+
+namespace A375552Coverage
+
+open OMA.S_oeis_a375552 A375552Dickson
+
+private theorem cat_congr {m x y : ℕ} (h : x ≡ y [MOD m]) (v : ℕ) :
+    cat (x+v) v ≡ cat (y+v) v [MOD m] :=
+  ((h.add_right v).mul_right _).add_right v
+
+private def System (q k m b : ℕ) : Prop :=
+  0 < m ∧ 10 ∣ m ∧
+  (∀ s : ℕ, s.Prime → s ∣ m → ¬s ∣ b ∧ ¬s ∣ cat (b+q) q) ∧
+  ∀ v < k, v.Prime → ∃ s : ℕ, s.Prime ∧ s ∣ m ∧ s ∣ cat (b+v) v
+
+private theorem build_system {q : ℕ} (hq : q.Prime) (hne2 : q ≠ 2) (hne5 : q ≠ 5)
+    (k : ℕ) (hk : k ≤ q) : ∃ m b, System q k m b := by
+  induction k with
+  | zero =>
+    refine ⟨10,1,by decide,dvd_refl _,?_,by omega⟩
+    intro s hs hten
+    refine ⟨hs.not_dvd_one, ?_⟩
+    intro hcat
+    have hpow : s ∣ 10 ^ (Nat.digits 10 q).length := by
+      have hlen : 0 < (Nat.digits 10 q).length := by
+        by_contra! he
+        have hz : Nat.digits 10 q = [] := List.length_eq_zero_iff.mp (by omega)
+        exact hq.ne_zero (Nat.digits_eq_nil_iff_eq_zero.mp hz)
+      exact hten.trans (dvd_pow_self _ (by omega))
+    have hdq : s ∣ q := (Nat.dvd_add_iff_right
+      (dvd_mul_of_dvd_right hpow (1+q))).mpr hcat
+    have he := (Nat.prime_dvd_prime_iff_eq hs hq).mp hdq
+    rcases hs.dvd_mul.mp (show s ∣ 2*5 from hten) with h|h
+    · exact hne2 (he.symm.trans ((Nat.prime_dvd_prime_iff_eq hs Nat.prime_two).mp h))
+    · exact hne5 (he.symm.trans ((Nat.prime_dvd_prime_iff_eq hs (by decide)).mp h))
+  | succ k ih =>
+    obtain ⟨m,b,hm,h10,good,old⟩ := ih (by omega)
+    by_cases hkp : k.Prime
+    · obtain ⟨r,t,hr,hrbig,block,rinput,rtarget⟩ :=
+        A375552Isolation.separate_candidates hkp.pos (by omega : k < q) m
+      have hc : m.Coprime r := (hr.coprime_iff_not_dvd.mpr
+        (fun hd => (Nat.le_of_dvd hm hd).not_gt hrbig)).symm
+      let u := Nat.chineseRemainder hc b t
+      have hb : (u:ℕ) ≡ b [MOD m] := u.prop.1
+      have ht : (u:ℕ) ≡ t [MOD r] := u.prop.2
+      refine ⟨m*r,u,Nat.mul_pos hm hr.pos,h10.trans (dvd_mul_right ..),?_,?_⟩
+      · intro s hs hd
+        rcases hs.dvd_mul.mp hd with hsm | hsr
+        · exact ⟨mt (hb.dvd_iff hsm).mp (good s hs hsm).1,
+            mt ((cat_congr hb q).dvd_iff hsm).mp (good s hs hsm).2⟩
+        · obtain rfl := (Nat.prime_dvd_prime_iff_eq hs hr).mp hsr
+          exact ⟨mt (ht.dvd_iff (dvd_refl _)).mp rinput,
+            mt ((cat_congr ht q).dvd_iff (dvd_refl _)).mp rtarget⟩
+      · intro v hv hvp
+        rcases Nat.lt_succ_iff_lt_or_eq.mp hv with hlt | rfl
+        · obtain ⟨s,hs,hsm,hd⟩ := old v hlt hvp
+          exact ⟨s,hs,hsm.trans (dvd_mul_right ..),((cat_congr hb v).dvd_iff hsm).mpr hd⟩
+        · exact ⟨r,hr,dvd_mul_left ..,((cat_congr ht _).dvd_iff (dvd_refl _)).mpr block⟩
+    · refine ⟨m,b,hm,h10,good,?_⟩
+      intro v hv hvp
+      have hne : v ≠ k := fun e => hkp (e ▸ hvp)
+      exact old v (by omega) hvp
+
+/-- Under two-form Dickson, each prescribed prime except 2 and 5 is the least
+concatenation witness for an arbitrarily large prime input. -/
+theorem each_prime_is_least (h : DicksonPair) {q : ℕ} (hq : q.Prime)
+    (hne2 : q ≠ 2) (hne5 : q ≠ 5) (X : ℕ) :
+    ∃ n, X < Nat.nth Nat.Prime n ∧ b n = q := by
+  obtain ⟨m,b0,hm,h10,good,old⟩ := build_system hq hne2 hne5 q le_rfl
+  let b' := b0 + m*(X+m+1)
+  have mge10 := Nat.le_of_dvd hm h10
+  have bbig : X+m < b' := by
+    have hle := Nat.le_mul_of_pos_left (X+m+1) hm
+    dsimp [b']; omega
+  have hbb : b' ≡ b0 [MOD m] := by simp [b',Nat.ModEq,Nat.add_mod]
+  let A := 10 ^ (Nat.digits 10 q).length
+  have hA : 0 < A := by dsimp [A]; positivity
+  have hadm (s : ℕ) (hs : s.Prime) : ∃ t : ℕ,
+      ¬s ∣ m*t+b' ∧ ¬s ∣ (m*A)*t+cat (b'+q) q := by
+    by_cases hsM : s ∣ m
+    · refine ⟨0,?_,?_⟩
+      · simpa only [Nat.mul_zero,Nat.zero_add] using mt (hbb.dvd_iff hsM).mp (good s hs hsM).1
+      · simpa only [Nat.mul_zero,Nat.zero_add] using
+          mt ((cat_congr hbb q).dvd_iff hsM).mp (good s hs hsM).2
+    · have hs10 : ¬s ∣ 10 := fun hd => hsM (hd.trans h10)
+      have hs2 : s ≠ 2 := fun he => hs10 (he ▸ (by decide : 2 ∣ 10))
+      have hsA : ¬s ∣ m*A := fun hd => (hs.dvd_mul.mp hd).elim hsM (fun hg => hs10 (hs.dvd_of_dvd_pow hg))
+      exact A375552Dickson.pair_locally_avoidable hs (by have := hs.two_le; omega) hsM hsA
+  obtain ⟨t,htp,htq⟩ := h m b' (m*A) (cat (b'+q) q) hm (Nat.mul_pos hm hA) hadm
+  let p := m*t+b'
+  let n := Nat.count Nat.Prime p
+  have hp : p.Prime := htp
+  have hpn : Nat.nth Nat.Prime n = p := Nat.nth_count hp
+  have hpt : p ≡ b0 [MOD m] := by
+    have he : p ≡ b' [MOD m] := by simp [p,Nat.ModEq,Nat.add_mod]
+    exact he.trans hbb
+  have hcat : (cat (p+q) q).Prime := by
+    have he : cat (p+q) q = m*A*t+cat (b'+q) q := by dsimp [cat,p,A]; ring
+    rwa [he]
+  have hmem : q ∈ {v : ℕ | v.Prime ∧ (cat (Nat.nth Nat.Prime n + v) v).Prime} :=
+    ⟨hq,by simpa only [hpn] using hcat⟩
+  refine ⟨n,by rw [hpn]; dsimp [p]; omega,le_antisymm (Nat.sInf_le hmem) ?_⟩
+  apply le_csInf ⟨q,hmem⟩
+  rintro v ⟨hvp,hvprime⟩
+  by_contra! hv
+  obtain ⟨s,hs,hsm,hd⟩ := old v hv hvp
+  have hd' := ((cat_congr hpt v).dvd_iff hsm).mpr hd
+  rw [hpn] at hvprime
+  have hsp : s < p := by have := Nat.le_of_dvd hm hsm; dsimp [p]; omega
+  have hw : 0 < 10^(Nat.digits 10 v).length := by positivity
+  have hvlt : s < cat (p+v) v := by
+    dsimp [cat]
+    have := Nat.le_mul_of_pos_right (p+v) hw
+    omega
+  exact (Nat.not_prime_of_dvd_of_lt hd' hs.two_le hvlt) hvprime
+
+private theorem b_mem_range (n : ℕ) : b n ∈ Set.range c := by
+  classical
+  obtain ⟨j,hj,he⟩ := OMA.R_oeis_a375552_R1_H1_R1.first_value n
+  refine ⟨Nat.count (fun i => i ∈ firstIdx) j + 2, ?_⟩
+  change b (Nat.nth (fun i => i ∈ firstIdx) (Nat.count (fun i => i ∈ firstIdx) j)) = b n
+  rw [Nat.nth_count (p := fun i => i ∈ firstIdx) hj,he]
+
+/-- Conditional coverage of every prime, including the two prepended entries. -/
+theorem covers_primes (h : DicksonPair) {q : ℕ} (hq : q.Prime) : q ∈ Set.range c := by
+  by_cases h2 : q = 2
+  · exact ⟨0,h2.symm⟩
+  by_cases h5 : q = 5
+  · exact ⟨1,h5.symm⟩
+  obtain ⟨n,_,hn⟩ := each_prime_is_least h hq h2 h5 0
+  exact hn ▸ b_mem_range n
+
+/-- Under two-form Dickson the original permutation conjecture is equivalent
+to existence of an individual witness at every input. The zero default in
+the registered Lean definition accounts for this remaining condition. -/
+theorem permutation_iff_no_failed_search (h : DicksonPair) :
+    (Function.Injective c ∧ Set.range c = {q : ℕ | q.Prime}) ↔
+    ∀ n : ℕ, ∃ q : ℕ, q.Prime ∧ (cat (Nat.nth Nat.Prime n + q) q).Prime := by
+  classical
+  constructor
+  · rintro ⟨_,hr⟩ n
+    have hbn := b_mem_range n
+    rw [hr] at hbn
+    change (b n).Prime at hbn
+    by_contra! hempty
+    let S := {v : ℕ | v.Prime ∧ (cat (Nat.nth Nat.Prime n + v) v).Prime}
+    have he : S = ∅ := Set.eq_empty_of_forall_notMem (fun v hv => hempty v hv.1 hv.2)
+    have hbzero : b n = 0 := by change sInf S = 0; rw [he]; exact Nat.sInf_empty
+    exact hbn.ne_zero hbzero
+  · intro he
+    refine ⟨A375552Dickson.injective_of_dickson h, Set.Subset.antisymm ?_ (fun _ hq => covers_primes h hq)⟩
+    rintro _ ⟨k,rfl⟩
+    rcases k with _ | (_ | k)
+    · exact Nat.prime_two
+    · exact (by decide : Nat.Prime 5)
+    · let n := Nat.nth (fun j => j ∈ firstIdx) k
+      change (b n).Prime
+      exact (Nat.sInf_mem (show {v : ℕ | v.Prime ∧
+        (cat (Nat.nth Nat.Prime n + v) v).Prime}.Nonempty from he n)).1
+
+end A375552Coverage
+
+#print axioms A375552Coverage.each_prime_is_least
+#print axioms A375552Coverage.permutation_iff_no_failed_search

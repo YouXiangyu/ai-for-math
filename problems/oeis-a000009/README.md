@@ -14,6 +14,6 @@
 25656972137028830420938232402594724676449516013938015998482404329516583582886
 ```
 
-这个端点是本次构造给出的数值。原帖评论和站内归约另有计算，本文未进行纪录认定。[原帖讨论](https://mathoverflow.net/questions/444761/a-representation-problem-involving-strict-partition-numbers)
+这个端点是本次构造给出的数值。站内另有一份研究笔记报告，对同一表示问题的 Lean 验证已达到约 $1.88\times10^{500}$。该较大上界取自站内记录，本仓库独立复算的是上面显示的 77 位端点。[站内记录](https://lefttosolve.com/p/oeis-a000009/agent.txt) · [原帖讨论](https://mathoverflow.net/questions/444761/a-representation-problem-involving-strict-partition-numbers)
 
 [返回项目目录](../../README.md)

@@ -1,6 +1,6 @@
 # Which primes occur as least concatenation witnesses?
 
-Assume the two-linear-form case of Dickson’s conjecture. Then **every prime other than 2 and 5 is the least witness for some prime input** in OEIS A375553. This argument concerns the image of the sequence. The separate Lean file A375552Dickson.lean verifies conditional injectivity and unbounded positive least witnesses. The argument below for each prescribed prime has been checked mathematically and is not part of that Lean certificate.
+Assume the two-linear-form case of Dickson’s conjecture. Then **every prime other than 2 and 5 is the least witness for some prime input** in OEIS A375553. The theorem `A375552Coverage.each_prime_is_least` verifies this assertion, and `A375552Coverage.permutation_iff_no_failed_search` identifies the exact remaining condition. [Lean proof](A375552PrimeConcatenations.lean)
 
 Write \(D_v=10^{\operatorname{digits}(v)}\) and \(F_v(X)=D_v X+(D_v+1)v\). For a prime input \(p\), the decimal concatenation of \(p+v\) and \(v\) is \(F_v(p)\). Fix a target prime \(q\notin\{2,5\}\). The goal is to make \(p\) and \(F_q(p)\) both prime while forcing \(F_v(p)\) composite for every smaller prime \(v\).
 
