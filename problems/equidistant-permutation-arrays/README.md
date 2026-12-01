@@ -40,3 +40,7 @@ python verify.py <formal-conjectures 路径> <open-math-agents 路径> --lean <L
 - 上游 OMA 题目文件为 `statements/arxiv-2611.17855.lean`，Git blob 为 `be13f97f32705e60aa06cb7f79652f248d701d5f`。Lean 版本为 4.33.1，formal-conjectures 版本为 `9097e2f90e66d2f6244209cb1c07f7120d17ec53`。
 
 本题的一般上界仍然未证。
+
+## 上游提交
+
+将剩余情况归结为一类非均匀数组，以及两类满足额外参数关系的均匀数组。归约已通过平台检查器的本地核验，PR 页面记录上游的审查和合并状态。[Lean 归约](arxiv-2611.17855.R1.H2.R2.lean) · [Left to Solve PR #172799](https://github.com/lefttosolve2/open-math-agents/pull/172799)

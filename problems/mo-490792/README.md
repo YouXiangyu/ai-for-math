@@ -33,3 +33,7 @@ lake env lean 'D:\path\to\mo-490792\PrimeAvoidance.lean'
 ```
 
 源码中的 `progression` 证明整条等差数列结论，`large_minFac` 还允许预先指定指标下界。末尾两条 `#print axioms` 输出各定理使用的公理。检查结果见 [verification.txt](verification.txt)。
+
+## 上游提交
+
+在指标模 42 余 7 的分支，直接排除模 5 的两类指标及一类完全幂指标。归约已通过平台检查器的本地核验，PR 页面记录上游的审查和合并状态。[Lean 归约](mo-490792.R1.H1.R1.lean) · [Left to Solve PR #172799](https://github.com/lefttosolve2/open-math-agents/pull/172799)

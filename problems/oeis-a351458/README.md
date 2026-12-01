@@ -46,3 +46,7 @@ python verify.py --fc /path/to/formal-conjectures --statement /path/to/open-math
 ```
 
 `--fc` 指向已准备好 Mathlib 缓存的环境，可用 `--lean` 指定 Lean 可执行文件。公开约化源文件为 [oeis-a351458.R1.lean](oeis-a351458.R1.lean)。
+
+## 上游提交
+
+将余下情形归结为素数幂指标与非素数幂指标的两个整除命题。归约已通过平台检查器的本地核验，PR 页面记录上游的审查和合并状态。[Lean 归约](oeis-a351458.R1.lean) · [Left to Solve PR #172799](https://github.com/lefttosolve2/open-math-agents/pull/172799)
