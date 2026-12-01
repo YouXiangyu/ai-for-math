@@ -11,9 +11,18 @@
 | [Mathar · 直条砖的四砖交点](problems/mathar-straight-bars/) | 修正猜想 12 的式 (36)，给出砖长等于棋盘高度时的通式。 |
 | [OEIS A401673 · 恰有四对横竖配对的棋盘](problems/oeis-a401673/) | 给出偶数边长矩形的计数公式，补算 $22\times22$、$24\times24$、$26\times26$ 棋盘的指定系数。 |
 
+## Left to Solve 复核
+
+| 项目 | 本地可复算的范围 |
+| --- | --- |
+| [OEIS A000009 · 严格分拆数表示](problems/oeis-a000009/) | 构造两两互不整除的项，连续覆盖从 1 至超过 $10^{76}$ 的每个整数。 |
+| [Erdős #366 · 相邻 3-full 数](problems/erdos-366/) | 排除所有不超过 $10^{15}$ 的起点，并与已合入的有限引理对照。 |
+| [三阶平方数幻方](problems/magic-square-of-squares/) | 复核含 0 的勘误，排除中心平方根不超过 10,000 的全部情况。 |
+| [偏序的 1/3–2/3 猜想](problems/one-third-two-thirds/) | 枚举 2 至 7 个元素的 2,443 个非全序同构类，其中 19 个恰好达到边界。 |
+
 ## 如何复算
 
-进入项目文件夹，按该项目 README 开头的命令运行。四个项目均使用 Python 3.10 或以上版本。两个 Mathar 项目另外需要 SymPy，可用 `python -m pip install sympy==1.14.0` 安装。
+进入项目文件夹，按该项目 README 中的命令运行。计算脚本使用 Python 3.10 或以上版本。两个 Mathar 项目另外需要 SymPy，可用 `python -m pip install sympy==1.14.0` 安装。
 
 ## 题目来源
 
