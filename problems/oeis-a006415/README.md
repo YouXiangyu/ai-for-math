@@ -4,6 +4,30 @@ Sean A. Irvine 在 2017 年猜测了一个计数通式。对象是在定向环�
 
 运行 `python check_maps.py` 可从头枚举，无第三方依赖。`MapCount.lean` 给出独立于猜想公式的 Lean 计数定义，并验证最后的二项式恒等式。下文提供从地图到核心的组合证明；这一对应尚未形式化为 Lean 定理。
 
+## 用六个红端点证明全体 $n$ 的公式
+
+本次推导从原定义出发，独立证明 Irvine 的公式对每个 $n\ge0$ 成立。沿指定生成树的边界走一圈，把相遇的半边依次写在圆周上。树有 $n$ 条边，而地图有 $n+3$ 条边，因此总有三条树外边。给这三条边涂红色，它们的六个端点分出六段；树边画成互不交叉的蓝弦。圆周顺序和弦的配对可以恢复原地图，连自环也能恢复。
+
+六个红端点有 15 种配对，其中 10 种给出环面。把每条弦看成一个点，两弦交叉就连线。下文证明，这个图连通当且仅当原地图无法通过分裂一个顶点而断开。于是只需数六段之间哪些蓝弦类型能同时出现。每个出现的类型可重复任意正次数，故对所有 $n$ 只需分类一次。改回原题指定的根后，得到
+
+$$
+\sum_{n\ge0}a(n)x^n=\frac{4+64x+160x^2+92x^3+10x^4}{(1-x)^{10}}.
+$$
+
+例如 $n=0$ 时树没有边，六个端点的配对中恰有 4 种满足条件。$n=1$ 时只有一条蓝弦：4 种连通的红配对各容许 15 种蓝弦，另外 6 种红配对各容许 3 种，总共 $4\cdot15+6\cdot3=78$ 种红根图。将根改为任意半边，得到 $78\times 8/6=104$ 种，与生成函数的一次项一致。对一般的 $n$，将右端展开为二项式就得到 [OEIS 所列的六项表达式](https://oeis.org/A006415)。完整证明给出了正反构造、对称对象的计数和有限分类。[弦图证明](chords/proof.md) · [逐个对象的独立检验](chords/check_chords.py)
+
+### 复核这条证明
+
+在项目目录运行 `python -B chords/check_chords.py`。它对 $0\le n\le3$ 的 76,035 个彩色弦图逐个还原顶点轮换、计算面数、实测分裂，并与弦交叉图的判据比较。另一次独立检查枚举六边形 15 种弦类型的全部支持，验证有限分类。任意正重数的生成函数负责覆盖更大的 $n$。
+
+使用 Lean 4.33.1 和已构建的 Mathlib（提交 `0df444a360eaa60ab8c11dca51a86af692955474`）可运行以下命令。把路径换成本机的 formal-conjectures 检出；需要指定编译器时追加 `--lean` 和可执行文件路径。脚本按依赖顺序逐个编译并检查列出的定理所用公理。
+
+```text
+python -B chords/verify_lean.py --fc /path/to/formal-conjectures
+```
+
+[原地图的根与重标号](chords/RootLabels.lean) 和[非可分性的弦交叉图判据](chords/Intervals.lean)已形式化。[六端点几何模型](chords/WeightedSupports.lean)从其对象的基数推出对任意 $n$ 的系数公式。把原定义 `mapCount` 接到该模型所需的数学对应在弦图证明中给出。[Lean 中的等价条件](chords/ProofBridge.lean)明确标出剩余的基数识别，便于区分全篇组合证明与已经过内核核验的环节。
+
 ## Counting all sizes by subdivision
 
 We count connected cellular maps up to orientation-preserving equivalence. A root is a distinguished dart, and a tree-rooted map additionally has a distinguished spanning tree. We use the surface definition of separability of Walsh and Lehman. A vertex split divides its cyclically ordered darts into two nonempty consecutive intervals. A map is separable if such a split disconnects the graph. In positive genus this definition matters even for a one-vertex map with loops. Euler's formula gives two faces for the maps in this sequence. [Walsh and Lehman, 1975](https://doi.org/10.1016/0095-8956(75)90050-7)
