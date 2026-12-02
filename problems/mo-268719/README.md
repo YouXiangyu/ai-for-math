@@ -33,3 +33,7 @@ The left side equals one, a contradiction. Hence $[K:\mathbb Q]=1$.
 In $K=\mathbb Q(\sqrt2)$, take $a=2$, $x=3+9\sqrt2$, and $y=1$. Then $c=169+54\sqrt2$ is positive at both real embeddings. Its norm $22729$ lies strictly between $150^2$ and $151^2$. A rational number times a square in this quadratic field has square rational norm, so this $c$ cannot have the proposed form.
 
 The registered [Lean target on GitHub](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-268719.lean) explicitly assumes $a\ne0$. The [original MathOverflow question](https://mathoverflow.net/questions/268719) uses the same-sign formulation, which includes all totally positive values.
+
+The additional lemmas `large_prime_divisor` and `padic_root_of_integral_bezout` prove that a nonconstant integer polynomial has values with arbitrarily large prime divisors, and obtain a root in the corresponding $p$-adic integers under an explicit integral Bézout separability certificate. Lean 4.33.1 checks both. Passing from these polynomial results to the two embeddings of a general number field required by H1 remains to be formalized. [Schur and Hensel lemmas](SchurPrimeInput.lean)
+
+[返回项目目录](../../README.md)

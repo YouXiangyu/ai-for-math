@@ -30,6 +30,8 @@
 | [OEIS A356428 · 最大素因子减法轨道](problems/oeis-a356428/) | 给出恰有 22 种最大素因子的整数及 Lucas 证书，并在 Dickson 猜想下证明取值无界。 |
 | [OEIS A305884 · 贪心平方数的后续项](problems/oeis-a305884/) | 将 28 项公开数表延伸至第 33 项，独立验证全部 47,507,295 个排除见证，并形式化相邻重复的精确判据。 |
 | [OEIS A367750 · 贪心数列中的素数顺序](problems/oeis-a367750/) | Lean 证明素数项按出现顺序严格递增即蕴涵整个正索引序列单射。 |
+| [OEIS A358208 · 真因子和驱动的贪心数列](problems/oeis-a358208/) | Lean 证明所有 2、3 或 5 的正倍数必出现，这个子集在正整数中的密度为 11/15。 |
+| [OEIS A324296 · 幂中的重复数字](problems/oeis-a324296/) | 对所有整数输入建立指数上界 22，原目标为 16；相关首位问题 A306540 的精确最优上界为 231。 |
 | [OEIS A179479 · 连续素数间距分母](problems/oeis-a179479/) | 核对分母 1 的已发表结论；对分母 2 证明一种素数三元组条件与无条件选点障碍。 |
 | [OEIS A351458 · 多完全数与整除条件](problems/oeis-a351458/) | 证明包含所有完全数和偶三完全数的情形，并核验 5,932 条已存档数据。 |
 | [MathOverflow 94765 · 区分乘积数位和](problems/mo-94765/) | 证明一族数对的最小区分乘数，并穷尽所有不超过七位的合格等长数对。 |
@@ -48,7 +50,7 @@
 
 A006415 的独立计数定义与组合证明已附在原声明的评审讨论中。A386430 的奇素数条件勘误已提交给维护者。[A006415 讨论](https://github.com/lefttosolve2/open-math-agents/pull/103615#issuecomment-7319909008) · [A386430 勘误](https://github.com/lefttosolve2/open-math-agents/issues/171981)
 
-本轮的新归约、子证明和计算证据可在官方记录核对。[序列与素数间距 PR #175874](https://github.com/lefttosolve2/open-math-agents/pull/175874) · [贪心平方数和数域 PR #176218](https://github.com/lefttosolve2/open-math-agents/pull/176218)
+本轮的 7 份归约和 6 份子证明已提交给 Left to Solve，各文件的正式状态可在下列记录核对。[序列与素数间距 PR #175874](https://github.com/lefttosolve2/open-math-agents/pull/175874) · [贪心平方数和数域 PR #176218](https://github.com/lefttosolve2/open-math-agents/pull/176218) · [真因子和 PR #176314](https://github.com/lefttosolve2/open-math-agents/pull/176314) · [十进制指数上界 PR #176381](https://github.com/lefttosolve2/open-math-agents/pull/176381)
 
 ## 如何复算
 
