@@ -26,6 +26,7 @@
 | 项目 | 结果 |
 | --- | --- |
 | [MO 510284 · 不可约矩形的块数下界](problems/mo-510284/) | Lean 证明同一骨牌用至多三块最多能得到两个不可约矩形，且此界可达；另给出任意固定块数的统一上界。 |
+| [MO 268719 · 全实数域中的平方类](problems/mo-268719/) | 给出非退化情形的数学证明；Lean 验证局部赋值矛盾和同时逼近，单列完全分裂素数引理。 |
 | [OEIS A356428 · 最大素因子减法轨道](problems/oeis-a356428/) | 给出恰有 22 种最大素因子的整数及 Lucas 证书，并在 Dickson 猜想下证明取值无界。 |
 | [OEIS A305884 · 贪心平方数的后续项](problems/oeis-a305884/) | 将 28 项公开数表延伸至第 33 项，独立验证全部 47,507,295 个排除见证，并形式化相邻重复的精确判据。 |
 | [OEIS A367750 · 贪心数列中的素数顺序](problems/oeis-a367750/) | Lean 证明素数项按出现顺序严格递增即蕴涵整个正索引序列单射。 |
@@ -46,6 +47,8 @@
 2026 年 12 月 2 日，A204814、A241568、A372648、A375552 的五份归约和三份子证明作为一个批次提交。A241568 的密度一结论和两项大范围计算的复查证据也已附在讨论中。每个文件的正式处理结果以官方记录为准。[Left to Solve PR #172156](https://github.com/lefttosolve2/open-math-agents/pull/172156) · [补充证据](https://github.com/lefttosolve2/open-math-agents/pull/172156#issuecomment-7320729241)
 
 A006415 的独立计数定义与组合证明已附在原声明的评审讨论中。A386430 的奇素数条件勘误已提交给维护者。[A006415 讨论](https://github.com/lefttosolve2/open-math-agents/pull/103615#issuecomment-7319909008) · [A386430 勘误](https://github.com/lefttosolve2/open-math-agents/issues/171981)
+
+本轮的新归约、子证明和计算证据可在官方记录核对。[序列与素数间距 PR #175874](https://github.com/lefttosolve2/open-math-agents/pull/175874) · [贪心平方数和数域 PR #176218](https://github.com/lefttosolve2/open-math-agents/pull/176218)
 
 ## 如何复算
 
