@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 
-# These declarations cover distinct links in the proof. The last identifies the remaining equivalence for the original dart count.
+# Audit both injections and the final unconditional formula against the original dart count.
 AUDIT = (
     "A006415.ChordProof.mapCount_eq_card_rootedClasses",
     "A006415.ChordProof.red_root_ratio",
@@ -20,7 +20,15 @@ AUDIT = (
     "A006415.SixSlots.histogram_verified",
     "A006415.SixSlots.redRooted_irvine",
     "A006415.SixSlots.weightedSupport_irvine",
-    "A006415.irvine_iff_red_models",
+    "A006415.Audit.valid_root_index",
+    "A006415.Audit.valid_blue_planar",
+    "A006415.ChordProof.redClassEquivDiagram",
+    "A006415.ChordProof.face_card_project",
+    "A006415.irvine_iff_contour_support",
+    "A006415.ChordProof.toWeight_injective",
+    "A006415.SixSlots.expandedDiagram_injective",
+    "A006415.irvine_conjecture",
+    "A006415.mapCount_formula",
 )
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -40,6 +48,8 @@ def main():
     fc = args.fc.resolve()
     packages = fc / ".lake" / "packages"
     files = {"MapCount": source.parent / "MapCount.lean"}
+    if (source / "MapCount.lean").exists():
+        raise SystemExit("Local copy would shadow the original MapCount.lean")
     files.update({p.stem: p for p in sorted(source.glob("*.lean"))})
     dependencies = {}
     for name, path in files.items():
@@ -48,7 +58,7 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix="chord-check-", dir=source) as tmp:
         work = Path(tmp)
-        paths = [work, fc / ".lake/build/lib/lean"]
+        paths = [work]
         paths.extend(p / ".lake/build/lib/lean" for p in sorted(packages.iterdir()) if p.is_dir())
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths)), LEAN_NUM_THREADS="1",
                    TMP=tmp, TEMP=tmp, TMPDIR=tmp)

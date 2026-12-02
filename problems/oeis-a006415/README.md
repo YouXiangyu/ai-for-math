@@ -1,8 +1,10 @@
 # OEIS A006415 · 环面上的树根地图
 
+**结论：对每个自然数 $n$（含 $0$），原始地图计数等于 Irvine 的六项二项式公式。** [最终 Lean 定理](chords/Irvine.lean) · [完整数学证明](chords/proof.md)
+
 Sean A. Irvine 在 2017 年猜测了一个计数通式。对象是在定向环面上有 $n+1$ 个顶点、$n+3$ 条边的非可分胞腔地图，带一个有向根半边和一棵生成树。将所有二度顶点压缩后，剩下的地图最多只有四个顶点。下面用这个事实和一个有限枚举，对所有 $n\ge0$ 推导通式。与 OEIS 公开的十个初值一致，第十一个值为 **8,473,322**。[OEIS 提问及数据](https://oeis.org/A006415) · [Walsh 与 Lehman 的地图定义](https://doi.org/10.1016/0095-8956(75)90050-7)
 
-运行 `python check_maps.py` 可从头枚举，无第三方依赖。`MapCount.lean` 给出独立于猜想公式的 Lean 计数定义，并验证最后的二项式恒等式。下文提供从地图到核心的组合证明；这一对应尚未形式化为 Lean 定理。
+运行 `python check_maps.py` 可从头枚举，无第三方依赖。`MapCount.lean` 给出独立于猜想公式的 Lean 计数定义，并验证最后的二项式恒等式。下文提供从地图到核心的组合证明；这条核心分解路线的组合部分见下文。完成端到端 Lean 核验采用的是下一节的独立弦图路线。
 
 ## 用六个红端点证明全体 $n$ 的公式
 
@@ -16,6 +18,8 @@ $$
 
 例如 $n=0$ 时树没有边，六个端点的配对中恰有 4 种满足条件。$n=1$ 时只有一条蓝弦：4 种连通的红配对各容许 15 种蓝弦，另外 6 种红配对各容许 3 种，总共 $4\cdot15+6\cdot3=78$ 种红根图。将根改为任意半边，得到 $78\times 8/6=104$ 种，与生成函数的一次项一致。对一般的 $n$，将右端展开为二项式就得到 [OEIS 所列的六项表达式](https://oeis.org/A006415)。完整证明给出了正反构造、对称对象的计数和有限分类。[弦图证明](chords/proof.md) · [逐个对象的独立检验](chords/check_chords.py)
 
+独立计数题面与可直接检查的 `OMA.solution` 已打包为[两个上游格式文件](https://github.com/YouXiangyu/open-math-agents/commit/b1504004c088349a0013a32618f2cfb4e06c346b)，两者分别通过题面和证明格式检查，解答的公理检查只列出标准三项。[Left to Solve 题面评审](https://github.com/lefttosolve2/open-math-agents/pull/103615#issuecomment-7330374519)记录维护者的处理进度。
+
 ### 复核这条证明
 
 在项目目录运行 `python -B chords/check_chords.py`。它对 $0\le n\le3$ 的 76,035 个彩色弦图逐个还原顶点轮换、计算面数、实测分裂，并与弦交叉图的判据比较。另一次独立检查枚举六边形 15 种弦类型的全部支持，验证有限分类。任意正重数的生成函数负责覆盖更大的 $n$。
@@ -26,7 +30,7 @@ $$
 python -B chords/verify_lean.py --fc /path/to/formal-conjectures
 ```
 
-[原地图的根与重标号](chords/RootLabels.lean) 和[非可分性的弦交叉图判据](chords/Intervals.lean)已形式化。[六端点几何模型](chords/WeightedSupports.lean)从其对象的基数推出对任意 $n$ 的系数公式。把原定义 `mapCount` 接到该模型所需的数学对应在弦图证明中给出。[Lean 中的等价条件](chords/ProofBridge.lean)明确标出剩余的基数识别，便于区分全篇组合证明与已经过内核核验的环节。
+[原地图的根与重标号](chords/RootLabels.lean) 和[非可分性的弦交叉图判据](chords/Intervals.lean)已形式化。[六端点几何模型](chords/WeightedSupports.lean)从其对象的基数推出对任意 $n$ 的系数公式。[正向单射](chords/ForwardMap.lean)将几何支撑展开成有效地图，[反向单射](chords/ReverseMap.lean)从真实地图读回配对和重数。两个有限集合的基数因而相等。[最终定理](chords/Irvine.lean)在本轮之前就已固定的独立定义上证明 `∀ n : ℕ, A006415.mapCount n = A006415.irvine n`，并给出右侧展开为六项的 `mapCount_formula`。两条终定理的公理审计均仅列出 `propext`、`Classical.choice` 和 `Quot.sound`。[干净环境重编与公理检查记录](chords/verification.txt)
 
 ## Counting all sizes by subdivision
 

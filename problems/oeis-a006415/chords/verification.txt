@@ -1,0 +1,30 @@
+A006415 verification, 2026-12-02 (Asia/Shanghai)
+
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Original MapCount.lean Git blob 7eb233ffa2115fe5b0f2078b89c788e062ed92c7
+Original definition verified against commit 98d048959789b9117fa787b95dddfde48fa5aebf.
+
+The modular build compiled 41 source modules from a fresh temporary directory,
+including the unchanged MapCount.lean, and exited with code 0. The search
+path contained that temporary directory and the built external dependencies.
+See verify_lean.py for the replay. Excerpts from its terminal axiom audit:
+
+'A006415.ChordProof.toWeight_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006415.SixSlots.expandedDiagram_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006415.irvine_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006415.mapCount_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+An independent check also elaborated the expanded Nat.card / factorial
+definition against the six explicit binomial terms.
+
+The two-file proposal uses the namespace and paths expected by Left to Solve.
+Its statement and proof passed the format linter at upstream revision
+d22cb86fce3920750815c15c8b2cbe58eed01e17. The proposed statement compiled,
+and the proof compiled with a separate check against the exact expected type:
+
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The two-file proposal is available on the contributor's fork at commit
+b1504004c088349a0013a32618f2cfb4e06c346b. Upstream review status is tracked
+separately in the project README.
