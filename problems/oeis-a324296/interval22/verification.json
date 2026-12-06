@@ -45,5 +45,18 @@
     "dependencyWallLimitSeconds": 1200
   },
   "recheckRequest": "https://github.com/lefttosolve2/open-math-agents/pull/176381#issuecomment-7457509021",
-  "negativeControl": "A deliberately corrupted exponent of 32 in the first window was rejected by the independent decoder."
+  "negativeControl": "A deliberately corrupted exponent of 32 in the first window was rejected by the independent decoder.",
+  "officialWrapperPrepared": {
+    "checker": "tools/check.sh",
+    "revision": "36d9de60ffc3146e4224ccebf40ff1b658efb39c",
+    "platform": "Windows with Git Bash, Linux sandbox not reproduced",
+    "exit": 0,
+    "seconds": 748.07,
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "file": "proofs/oeis-a324296.R2.H1.lean",
+    "target": "OMA.R_oeis_a324296_R2.H1",
+    "errors": [],
+    "audit": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
 }

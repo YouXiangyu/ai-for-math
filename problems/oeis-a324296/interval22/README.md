@@ -21,6 +21,8 @@ $V\ge10$ 且末两位相同。对标度足够大的输入，这对相同数字�
 
 [提交格式的单文件改动](https://github.com/YouXiangyu/open-math-agents/commit/dc06146dddacd2e954ca1b8dc0c600c1e20cd6cb)保留上游已合入的 `OMA.R_oeis_a324296_R2.H1`。原文件与此版本都在原命题上通过了 Lean 内核的类型及公理检查。详细复测数据见 [verification.json](verification.json)。复核请求已附在[原 PR](https://github.com/lefttosolve2/open-math-agents/pull/176381#issuecomment-7457509021)；维护者的答复与本地判定分别记录。
 
+在 Windows / Git Bash 上运行上游原样的 `tools/check.sh`，冷启动时依赖构建先触及 1,200 秒限制。单独构建固定的父模块后，再次执行同一脚本，返回 **accepted**，退出码 0，全流程用时 748.07 秒。此处包含 Lake 的依赖检查；上文 30.83 秒是另一次单独测量的证明进程时间。上游维护者的处理进度见原 PR 的回执。
+
 ## 复算
 
 只需 Python 标准库。第一条直接解码待提交的 Lean 源文件，使用十进制字符串复核重复数字、端点和短整数。第二条只取原源文件中的通用定理作为模板，从算术重新生成全部区间与 Lean 数据，无需中间 JSON。
