@@ -1,0 +1,114 @@
+A324296 uint64 verification, 2026-12-06 Asia/Shanghai
+GCC 15.2.0 (MSYS2 UCRT64); GMP integer arithmetic; Python 3.13.11
+All four commands shown in README completed with exit code 0.
+
+C++17 / GMP, K=16, P=13, S=10
+prefix 1 examined 9 uncut 9
+prefix 2 examined 90 uncut 80
+prefix 3 examined 800 uncut 352
+prefix 4 examined 3520 uncut 718
+prefix 5 examined 7180 uncut 1313
+prefix 6 examined 13130 uncut 2404
+prefix 7 examined 24040 uncut 4410
+prefix 8 examined 44100 uncut 8314
+prefix 9 examined 83140 uncut 15531
+prefix 10 examined 155310 uncut 29280
+prefix 11 examined 292800 uncut 54173
+prefix 12 examined 541730 uncut 100061
+prefix 13 examined 1000610 uncut 184921
+suffix 2 examined 100 uncut 50
+suffix 3 examined 500 uncut 96
+suffix 4 examined 960 uncut 482
+suffix 5 examined 4820 uncut 2475
+suffix 6 examined 24750 uncut 16750
+suffix 7 examined 167500 uncut 32032
+suffix 8 examined 320320 uncut 92215
+suffix 9 examined 922150 uncut 304592
+suffix 10 examined 3045920 uncut 1189594
+length 14 joined 482 cumulative_no_hit 0
+length 15 joined 4719 cumulative_no_hit 0
+length 16 joined 41615 cumulative_no_hit 0
+length 17 joined 373104 cumulative_no_hit 0
+length 18 joined 3353125 cumulative_no_hit 0
+length 19 joined 30175082 cumulative_no_hit 0
+length 20 joined 37763471 cumulative_no_hit 0
+bound 16 maximum 18446744073709551615 exact_checks 72113163 no_hit 0
+hits among explicit checks 1:0 2:60664705 3:11189569 4:257523 5:1303 6:48 7:6 8:4 9:2 10:0 11:2 12:0 13:0 14:0 15:0 16:1
+elapsed_seconds 45.6388
+
+C++17 / GMP, K=15, P=13, S=11
+NO_HIT 2
+prefix 1 examined 9 uncut 9
+prefix 2 examined 90 uncut 80
+prefix 3 examined 800 uncut 358
+prefix 4 examined 3580 uncut 797
+prefix 5 examined 7970 uncut 1647
+prefix 6 examined 16470 uncut 3301
+prefix 7 examined 33010 uncut 6805
+prefix 8 examined 68050 uncut 14387
+prefix 9 examined 143870 uncut 29819
+prefix 10 examined 298190 uncut 62130
+prefix 11 examined 621300 uncut 127986
+prefix 12 examined 1279860 uncut 263127
+prefix 13 examined 2631270 uncut 542080
+suffix 2 examined 100 uncut 50
+suffix 3 examined 500 uncut 99
+suffix 4 examined 990 uncut 492
+suffix 5 examined 4920 uncut 2512
+suffix 6 examined 25120 uncut 16859
+suffix 7 examined 168590 uncut 32332
+suffix 8 examined 323320 uncut 93085
+suffix 9 examined 930850 uncut 306520
+suffix 10 examined 3065200 uncut 1193732
+suffix 11 examined 11937320 uncut 2673979
+length 14 joined 369 cumulative_no_hit 1
+length 15 joined 3349 cumulative_no_hit 1
+length 16 joined 30445 cumulative_no_hit 1
+length 17 joined 272490 cumulative_no_hit 1
+length 18 joined 2456780 cumulative_no_hit 1
+length 19 joined 22085778 cumulative_no_hit 1
+length 20 joined 28770740 cumulative_no_hit 1
+bound 15 maximum 18446744073709551615 exact_checks 54672476 no_hit 1
+hits among explicit checks 1:0 2:45018695 3:9405320 4:246619 5:1768 6:58 7:7 8:4 9:2 10:0 11:2 12:0 13:0 14:0 15:0
+elapsed_seconds 50.6277
+
+Independent Python, K=16, P=14, S=10
+P 1 9 0.0
+P 2 80 0.0
+P 3 352 0.01
+P 4 718 0.03
+P 5 1313 0.08
+P 6 2404 0.18
+P 7 4410 0.37
+P 8 8314 0.76
+P 9 15531 1.52
+P 10 29280 3.16
+P 11 54173 6.56
+P 12 100061 13.35
+P 13 184921 26.67
+P 14 342565 52.83
+S 2 50 52.83
+S 3 96 52.84
+S 4 482 52.84
+S 5 2475 52.87
+S 6 16750 53.0
+S 7 32032 53.62
+S 8 92215 54.99
+S 9 304592 59.76
+S 10 1189594 81.62
+L 15 985 82.0
+L 16 8497 82.36
+L 17 76630 82.89
+L 18 689564 84.53
+L 19 6211867 96.27
+L 20 7838194 110.85
+maximum 18446744073709551615 exponent 16 exact 15569867 missed [] histogram [(2, 12797303), (3, 2696205), (4, 75539), (5, 758), (6, 47), (7, 6), (8, 4), (9, 2), (11, 2), (16, 1)]
+
+Independent small reference
+maximum 1000000 exponent 15 exact 10019 missed [2] histogram [(0, 1), (2, 4896), (3, 3526), (4, 1272), (5, 256), (6, 51), (7, 9), (8, 4), (9, 2), (11, 2)]
+maximum 1000000 exponent 16 exact 8799 missed [] histogram [(2, 4301), (3, 3089), (4, 1113), (5, 235), (6, 44), (7, 8), (8, 4), (9, 2), (11, 2), (16, 1)]
+direct windows 1307 passed; only 2 misses K=15 up to one million
+
+Source SHA-256 (LF)
+4b45f51bea29b5fea2b9a25ca93b0b0c60e5bb12ccc2ed614a6f7a870850222b  verify_uint64.cpp
+837ef872873af156384815faa9137b990d6b433a02f9a421cf780d5135e3ff26  audit_uint64.py

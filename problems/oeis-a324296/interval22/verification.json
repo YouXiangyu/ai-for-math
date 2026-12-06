@@ -1,0 +1,49 @@
+{
+  "originalSubmission": "https://github.com/lefttosolve2/open-math-agents/pull/176381#issuecomment-7374689251",
+  "historicalJob": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47061717558/job/144099543896",
+  "upstreamFile": "proofs/oeis-a324296.R2.H1.lean",
+  "target": "OMA.R_oeis_a324296_R2.H1",
+  "checkerSourceRevision": "36d9de60ffc3146e4224ccebf40ff1b658efb39c",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "measurement": "Windows x86_64, -j1, independent Lean processes, same compiled prerequisite modules; includes process startup, excludes separate dependency builds. Host load and cache warmth may differ.",
+  "original": {
+    "lfBytes": 470877,
+    "sha256LF": "b14efdae137dff913d5c6472d63e3e129897899f271c814a2f27af1e0f98b062",
+    "proofWallSeconds": 301.09,
+    "peakWorkingSetBytes": 7708672000,
+    "workingSetGiB": 7.18,
+    "exitCode": 0,
+    "axiomAudit": [
+      "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "revised": {
+    "lfBytes": 192388,
+    "sha256LF": "09af36d7a172fb901790cea152670fd7c27802a7d190d759dfecc3912bb81631",
+    "proofWallSeconds": 30.83,
+    "peakWorkingSetBytes": 5665955840,
+    "workingSetGiB": 5.28,
+    "exitCode": 0,
+    "axiomAudit": [
+      "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "certificate": {
+    "decimalWindows": 15452,
+    "blocks": 242,
+    "shortIntegerHits": 80,
+    "independentlyRegenerated": true
+  },
+  "reviewForkCommit": "https://github.com/YouXiangyu/open-math-agents/commit/dc06146dddacd2e954ca1b8dc0c600c1e20cd6cb",
+  "officialWrapperCold": {
+    "platform": "Windows, Git Bash, unmodified upstream tools/check.sh",
+    "verdict": "fault",
+    "reason": "could not build imported module OMAReductions.R_oeis_a324296_R2",
+    "phase": "lake build of prerequisite, before proof elaboration",
+    "dependencyWallLimitSeconds": 1200
+  },
+  "recheckRequest": "https://github.com/lefttosolve2/open-math-agents/pull/176381#issuecomment-7457509021",
+  "negativeControl": "A deliberately corrupted exponent of 32 in the first window was rejected by the independent decoder."
+}
