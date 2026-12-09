@@ -12,6 +12,10 @@ $$D\ne0,\qquad A^4+B^4+C^4=2n^2D^4\ ?$$
 
 $$1^4+12^4+41^4=2\,846\,498=2\cdot1193^2.$$
 
+## 二下降的新进展
+
+见[覆盖方程、有限证书和素数密度下界](selmer/README.md)。在引用低 Selmer 余秩预印本的前提下，区间内 38 个 H3 参数均有有解性证明。其中 23 个已列出具体坐标，另 15 个只证明了存在性。对模 3 余 2 的素数，所证相对下密度超过 99.9697%。此比例不包括合数。另有[任意奇数个素因子的矩阵判据](selmer/composite.md)。全称问题仍未解决。
+
 ## 证明了什么
 
 | 结果 | 证据和范围 |
@@ -59,7 +63,7 @@ $$22^2=7(9^2+1)-10\cdot9,\qquad 473=5(9^2+1)+7\cdot9.$$
 
 [第一轮](counter/README.txt)与[第二轮](counter2/README.txt)去重后合计 **27** 个参数，其中 8 个来自 [Nakao 公开表](https://www.kaynet.or.jp/~kay/misc/de46-to1000.html)，19 个由本次搜索得到。这里不主张首次发现。正文另举的 $28163$ 和几何稿的 $23437$ 不计入两轮统计。
 
-$1001\le n\le1200$ 内共有 **38** 个参数满足 H3 的全部前提。两轮搜索及公开表覆盖其中 **23** 个，另有 4 个公开表参数位于区间外。以下 15 个仍缺少本项目核验的见证。
+$1001\le n\le1200$ 内共有 **38** 个参数满足 H3 的全部前提。两轮搜索及公开表覆盖其中 **23** 个，另有 4 个公开表参数位于区间外。以下 15 个已由二下降给出存在性证书，仍缺显式整数坐标。
 
 `1019, 1037, 1067, 1077, 1097, 1103, 1109, 1111, 1139, 1151, 1157, 1167, 1181, 1187, 1199`
 
@@ -75,6 +79,6 @@ python -B construct/verify_local.py
 python -B geometry/verify_picard.py
 ```
 
-六份 Lean 文件可在装有 Mathlib 的 Lean 4.33.1 项目中分别检查。这里使用的 [formal-conjectures 固定版本](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53)与站点一致。在该项目根目录运行 `lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false <文件的绝对路径>`。除上表中的三份外，还有 [H3 筛选证明](counter/Eligibility.lean)、[首轮见证](counter/Witnesses.lean)和[次轮见证](counter2/Reverse.lean)。搜索脚本和重建脚本会生成文件，建议在副本中运行。
+首轮六份 Lean 文件和 [Cover.lean](selmer/Cover.lean) 可在装有 Mathlib 的 Lean 4.33.1 项目中分别检查。这里使用的 [formal-conjectures 固定版本](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53)与站点一致。在该项目根目录运行 `lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false <文件的绝对路径>`。除上表中的三份外，还有 [H3 筛选证明](counter/Eligibility.lean)、[首轮见证](counter/Witnesses.lean)和[次轮见证](counter2/Reverse.lean)。搜索脚本和重建脚本会生成文件，建议在副本中运行。
 
 [返回成果集](../../README.md)
