@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\title{Prescribing local square classes in a family of solvable diagonal quartics}
+\author{}
+\date{}
+\begin{document}
+\vspace*{-12mm}
+\begin{center}
+{\Large Prescribing local square classes in a family of solvable diagonal quartics}
+\end{center}
+\medskip
+
+Call a positive integer $n$ admissible if it is squarefree and coprime to $290$.
+Call it solvable if there are $A,B,C,D\in\Z$ with $D\ne0$ and
+\[
+ A^4+B^4+C^4=2n^2 D^4.
+\]
+This note concerns the problem in
+\href{https://mathoverflow.net/questions/506803}{MathOverflow 506803}.
+The argument is a mathematical proof with an exact finite check. Its only
+non-elementary input is the multiplicative character bound stated below.
+
+\begin{theorem}\label{thm:local}
+Let $S$ be any finite set of primes. Prescribe a class in
+$\Q_p^\times/\Q_p^{\times 2}$ for each $p\in S$, subject only to the
+requirement that at $2,5,29$ the class have a unit representative.
+There are arbitrarily large admissible solvable $n$ in all the prescribed
+classes simultaneously. They may be required to have a prime divisor
+$\ell\equiv2\pmod3$ exceeding any given bound, and hence to be outside
+the family $3a^2+b^2$ with $a,b\in\Z$.
+\end{theorem}
+
+\begin{corollary}\label{cor:multiple}
+Fix any admissible $R$ and any bound $M$. There exist infinitely many
+squarefree $h>1$ coprime to $290R$ with all prime factors greater than $M$
+such that $n=Rh$ is solvable, $n>1000$, and $n\ne3a^2+b^2$ for all
+$a,b\in\Z$. In addition, $h$ can be required to be a square in $\Q_p$
+for every $p\le M$, every prime divisor of $290R$, and any further finite
+set of primes.
+\end{corollary}
+
+\begin{proof}
+Include all these primes in $S$ and prescribe the class of $R$ everywhere
+in $S$. Since $n$ and $R$ are squarefree, they then have identical
+valuations at each prime in $S$. Thus $R\mid n$, and $h=n/R$ has all the
+properties claimed by requiring $\ell>\max(M,1000,R)$ in the theorem.
+\end{proof}
+
+\section{An integral two-parameter identity}
+For variables $r,t$ put
+\[
+\begin{aligned}
+ q&=r^2+r+1,& U&=q(r+1)^2,\\
+ V&=r^4+1,& L&=(r^2-1)q,\\
+ J&=3r^4+8r^3+12r^2+8r+3,& E&=2r^4-r^3-r+2.
+\end{aligned}
+\]
+Define integer polynomials
+\[
+\begin{aligned}
+ x&=Ut^2+(r+1)Vt-rV,\\
+ y&=rUt^2-(r+1)Vt-V,\\
+ z&=(r+1)(Ut^2-2Lt+V),\\
+ W&=q(Ut^2-V)^2+Jt\big((r+1)^2Et-(r^2-1)(Ut^2+V)\big).
+\end{aligned}
+\]
+Write $u=x+y$, $v=x-y$ and $T=x^2+y^2+z^2$. Direct expansion gives
+\begin{align}
+ x^4+y^4+z^4&=2W^2,\label{eq:id}\\
+ r(r^2+1)u^2+Uv^2&=Vz^2,\label{eq:scaled}\\
+ 2rW&=q(z^2-v^2)-rT.\label{eq:w}
+\end{align}
+The accompanying script \texttt{verify\_local.py} checks all three identities
+over the integers. Each difference has degree at most $20$ in $r$ and
+at most $8$ in $t$, so vanishing at the $21\cdot9$ grid points certifies
+the identities by univariate interpolation in succession.
+
+The construction comes from
+$T^2-2(x^4+y^4+z^4)=(z^2-v^2)(u^2-z^2)$.
+One may take $T+2W=k(z^2-v^2)$ and $k(T-2W)=u^2-z^2$.
+For $r\ne0$ and $k=q/r$, equations \eqref{eq:scaled} and \eqref{eq:w} become
+\begin{align}
+ (k-1)u^2+k(k+1)v^2&=(k^2-2k-1)z^2,\label{eq:conic}\\
+ 2W&=k(z^2-v^2)-\big((u^2+v^2)/2+z^2\big).\label{eq:wconic}
+\end{align}
+These two equations will only be used in odd characteristic with
+$r\ne0$. The integral identity \eqref{eq:id} holds without such a restriction.
+
+\section{Simple zeros of the parameter polynomial}
+\begin{lemma}\label{lem:zero}
+For each prime $p\notin\{2,5,29\}$ some $(r,t)\in\F_p^2$ satisfies
+$W(r,t)=0$ and $\nabla W(r,t)\ne0$.
+\end{lemma}
+\begin{proof}
+First let $p\ge900$. For an indeterminate $k$, put
+\[
+ F=(k-3)(k+1),\quad H=k^2-2k-1,\quad
+ G=3k^2+2k+1,\quad K=k^2-2k+3.
+\]
+We claim that there exists $k\in\F_p$ for which
+\[
+ k(k-1)FHGK\ne0,\qquad F,\ -GH,\ KH\ \text{are all squares}.
+\]
+Let $\chi$ denote the quadratic character with $\chi(0)=0$. We use
+the classical Weil bound for a nonconstant squarefree polynomial $P$
+of degree $d$ over $\F_p$,
+\[
+ \left|\sum_{k\in\F_p}\chi(P(k))\right|\le(d-1)\sqrt p.
+\]
+See Lidl and Niederreiter, \emph{Finite Fields}, 2nd ed., Theorem 5.41,
+or \href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i3p35/pdf/#page=4}{this statement of Weil's theorem}.
+A leading constant of $P$ changes the sum by a factor of absolute value one.
+The discriminants of $F,H,G,K$ are $16,8,-8,-8$, respectively.
+Their pairwise resultants, in the order $FH,FG,FK,HG,HK,GK$, are
+$4,68,36,16,16,128$. Thus all four are squarefree and pairwise coprime.
+
+Expand the sum of $(1+\chi(F))(1+\chi(-GH))(1+\chi(KH))$ over $k$.
+The seven nonconstant terms, after dropping any factor $H^2$, involve
+\[
+ F,\quad -GH,\quad KH,\quad -FGH,\quad FKH,\quad -GK,\quad -FGK.
+\]
+Removing $H^2$ from the last two terms costs at most $2$ per term,
+since at most two arguments are roots of $H$. The seven bounds sum to
+$(1+3+3+5+5+3+5)\sqrt p=25\sqrt p$. Removing the at most ten
+roots of $k(k-1)FHGK$ costs at most $80$, since each original summand
+lies between $0$ and $8$. The remaining sum is at least
+$p-25\sqrt p-84>0$ for $p\ge900$. A surviving positive summand
+gives the desired $k$.
+
+Choose $r$ satisfying $r^2-(k-1)r+1=0$, possible since its discriminant
+is $F$. Then $r\ne0$, $q=rk\ne0$, $r+1\ne0$, $r^2+1=r(k-1)\ne0$,
+and $V=r^2H\ne0$. Furthermore,
+\[
+ UV-L^2=r(r+1)^2(r^2+1)q\ne0.
+\]
+On the conic \eqref{eq:conic} with $z=1$, vanishing of the right side
+of \eqref{eq:wconic} is equivalent to
+\[
+ u^2=-G/H,\qquad v^2=K/H.
+\]
+Indeed these formulas solve the two linear equations in $u^2,v^2$,
+whose coefficient determinant is nonzero since $H\ne0$.
+Both right sides are nonzero squares by construction. They yield
+four distinct pairs $(u,v)$. Each has $u\ne1$ since $G+H=4k^2\ne0$.
+
+Here is a direct check that all four pairs give distinct roots in the
+single variable $t$. For any of these pairs put
+$\rho=(r-1)/(r+1)$, $\delta=1-u$, and $t=(v-\rho u)/\delta$.
+Substituting $v=\rho u+t\delta$, $z=u+\delta$ into
+\eqref{eq:scaled} gives
+\[
+ 0=\delta\big(2(Lt-V)u+(Ut^2-V)\delta\big).
+\]
+Since $\delta,u\ne0$, the equality $Ut^2=V$ would force $Lt=V$
+and hence $UV=L^2$, impossible. The ratio
+$\delta/u=-2(Lt-V)/(Ut^2-V)$ is therefore determined by $t$.
+Together with $z=1$ this determines $u$ and $v$ uniquely.
+Moreover the displayed polynomials $x,y,z$ satisfy
+\[
+ x+y=(r+1)(Ut^2-V),\quad z-(x+y)=-2(r+1)(Lt-V),\quad
+ x-y=\rho(x+y)+t\big(z-(x+y)\big).
+\]
+Consequently the polynomial coordinates $(x+y,x-y,z)$ are a nonzero
+scalar multiple of the chosen $(u,v,1)$. Equation \eqref{eq:wconic}
+gives $W(r,t)=0$. For fixed $r$ this polynomial has degree four in $t$
+with leading coefficient $qU^2\ne0$. Its four distinct roots are simple.
+
+For $p<900$, \texttt{verify\_local.py} finds and verifies a simple zero
+directly for each of the 151 primes outside $\{2,5,29\}$.
+It enumerates primes by trial division, scans $0\le r,t<p$, and computes
+each partial derivative modulo $p$ by a difference of step $p$ divided
+by $p$, valid by the binomial theorem modulo $p^2$.
+For instance $(p,r,t,W_r,W_t)$ can be taken to be
+$(3,0,1,2,0)$, $(7,0,2,4,3)$, and $(41,3,1,25,0)$, with values
+understood modulo $p$. This completes the finite check.
+\end{proof}
+
+\section{Unit classes, lifting and simultaneous approximation}
+Every odd prime admits both unit square classes as values of $W$.
+The value $W(0,0)=1$ supplies the square class. For $p\ge11$, use
+$W(r,0)=(r^2+r+1)(r^4+1)^2$. The sum of $\chi(r^2+r+1)$ over $\F_p$
+is $-1$. Indeed the equation $s^2=r^2+r+1$ becomes
+$(2s-2r-1)(2s+2r+1)=3$, with $p-1$ solutions by an invertible affine
+change of variables. Thus at least $(p-1)/2>4$ choices of $r$ give a
+nonsquare, and at most four are excluded by $r^4+1=0$. For $p=3$ take
+$(r,t)=(1,1)$, and for $p=5,7$ take $(1,0)$, to get nonsquares.
+At $2$ the four values $W(0,t)$ with $t=0,2,4,6$ are respectively
+$1,7,5,3$ modulo $8$, supplying all unit classes.
+
+For odd $p\notin\{5,29\}$ a representative of an odd-valuation
+class can be written $pa$ with $p\nmid a$. Take integer representatives
+of a simple zero from Lemma~\ref{lem:zero}. If $W_r$ is nonzero modulo
+$p$, choose $j$ modulo $p$ with
+\[
+ W(r,t)/p+jW_r(r,t)\equiv a\pmod p.
+\]
+Then $W(r+pj,t)\equiv pa\pmod{p^2}$. If necessary vary $t$ instead.
+In particular the valuation is exactly one and the unit factor is
+prescribed modulo $p$. For odd primes the unit square class is determined
+by the residue modulo $p$, and for $2$ by the odd residue modulo $8$,
+by the usual square criterion in $\Q_p$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Enlarge $S$ by $2,5,29$ if necessary, choosing unit classes at these
+added places. Choose a prime $\ell\equiv2\pmod3$ larger than every
+prime in $S$ and than any required bound. Such primes are unbounded,
+since for any sufficiently large $N$ some prime factor of $3N!-1$
+is $2$ modulo $3$ and exceeds $N$. Adjoin $\ell$ with class represented
+by $\ell$. Use the preceding constructions and the Chinese remainder
+theorem independently on $r,t$, with moduli $8$ at $2$, $p$ for odd
+unit classes and $p^2$ for the odd-valuation classes. Choose $r>0$.
+
+For fixed $r>0$, $U>0$ and $UV-L^2>0$, so $z>0$ for all real $t$.
+By \eqref{eq:id}, $W(r,t)$ never vanishes and is positive because
+$W(r,0)>0$. Write $W(r,t)=nD^2$ with $n$ positive squarefree and
+$D$ a positive integer. Now $A=x,B=y,C=z$ yield the required solution.
+The unit conditions at $2,5,29$ ensure admissibility, and removing the
+square preserves every prescribed local class. In particular $\ell\mid n$.
+If $\ell\mid b^2+3a^2$, then both $a,b$ vanish modulo $\ell$.
+Otherwise $\F_\ell$ would contain a square root of $-3$, hence a
+nontrivial cube root of unity, impossible for $\ell\equiv2\pmod3$
+and $\ell>3$. Thus $n=b^2+3a^2$ would contradict squarefreeness.
+Taking arbitrarily large $\ell$ finishes the proof.
+\end{proof}
+
+\paragraph{Limit of the argument.}
+The corollary permits extra prime factors above any fixed bound. It gives
+no upper bound on those factors and no reason to obtain $h=1$.
+Consequently it leaves the assertion that \emph{every} admissible $R$
+is solvable open.
+\end{document}
