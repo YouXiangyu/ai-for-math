@@ -18,6 +18,10 @@ $$1^4+12^4+41^4=2\,846\,498=2\cdot1193^2.$$
 
 [第一条圆锥的精确判据和平方类构造](descent/Algebra.md)附三份 Lean 文件。[两项范数的局部研究](descent/TwoNorms.md)解释了哪些地方条件可以同步保证。[Left to Solve 的第二份归约](https://github.com/lefttosolve2/open-math-agents/pull/239563)只证明从两条明确假设可推出 H3。
 
+## 固定参数的检验界
+
+[加权筛法](density/MarkedSieve.md)给出两种不同的保证。对每个合格的 $n>1$，可以选斜率使额外需要核对至多 18 个素数，同时 Selmer 维数至多 21。换用[另一种斜率](density/NegativeQuartics.md)，可把实际失败素数的个数限制在 6 以内。两种构造仍然允许局部失败，也未保证维数降到 3。[固定系数与素数乘子](density/PrimeMultiplier.md)给出密度证明的另一项推论。
+
 ## 二下降的新进展
 
 见[覆盖方程、有限证书和素数密度下界](selmer/README.md)。在引用低 Selmer 余秩预印本的前提下，区间内 38 个 H3 参数均有有解性证明。其中 23 个已列出具体坐标，另 15 个只证明了存在性。对模 3 余 2 的素数，所证相对下密度超过 99.9697%。此比例不包括合数。另有[任意奇数个素因子的矩阵判据](selmer/composite.md)。全称问题仍未解决。
