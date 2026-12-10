@@ -51,6 +51,12 @@ python -B audit.py --upper 100000 --summary interval-certificates.json.gz
 
 固定系数 $n=2037563$ 的斜率 $3$ 有五维二阶 Selmer 群。两条独立计算确定了四下降配对，证明指定覆盖类来自有理点。该结果依赖低余秩定理，尚未列出这个较小系数的整数坐标。[单点的四下降证书](SinglePointFourthTransfer.md) · [累计 Artin 符号计算](CumulativeArtin.md)
 
+对 $n=11d$ 也有可直接核算的正面族。在文中规定的分裂条件下，各素因子的三个 Artin 符号可以相乘。图的生成树数为奇数且累计符号为 $(+,+,-)$ 时，即得到指定系数的有理点。素因子数没有统一上限。[单素数证书](SplitElevenPrime.md) · [任意多个素因子的累计判据](CumulativeSplitProducts.md)
+
+## 正秩 Jacobian 的直接构造
+
+对任意正非平方有理数 $n$，都能显式构造无穷多个不同有理斜率，使 Jacobian 在 $\mathbf Q$ 上有一个指定的无限阶点。此外，对这个固定 $n$ 有无穷多个不同的实二次域，原曲面在每个域上均有 Zariski 稠密的二次点。原纤维在 $\mathbf Q$ 上有点还需要一个标量二同源下降条件，正文给出了在某些系数上的明确局部障碍。[构造及条件](EisensteinSection.md) · [Lean 恒等式](EisensteinSection.lean)
+
 ## 1. 从原式到椭圆曲线
 
 取互素整数 $a,b$，$b>0$，$a\ne0,\pm b$。写
