@@ -1,4 +1,4 @@
-"""Read-only validation of the two witness sets. Requires Python 3.9+."""
+"""Read-only validation of the integer witnesses. Requires Python 3.9+."""
 from ast import literal_eval
 from math import gcd, isqrt
 from pathlib import Path
@@ -50,8 +50,18 @@ def main():
     interval = {n for n in range(1001, 1201) if eligible(n)}
     counts = (len(known), len(search), len(sample), len(interval), len(sample & interval))
     require(counts == (8, 19, 27, 38, 23), ("counts", counts))
-    print("Public table, independent search, total, eligible in range, covered:", counts)
-    print("Missing in 1001..1200:", sorted(interval - sample))
+    print("First two rounds (public, search, total, eligible in range, covered):", counts)
+    elliptic_points = [
+        (1151, 495394103300299489671, 359112339561151825750,
+         276825610300094243587, 13293019390032218681),
+        (154187, 2781, 821, 6002, 13),
+    ]
+    for row in elliptic_points:
+        verify(row)
+    all_records = sample | {row[0] for row in elliptic_points}
+    require(len(interval & all_records) == 24, "updated interval coverage")
+    print("Interval covered by all witness sets:", len(interval & all_records), "of", len(interval))
+    print("Missing integer coordinates in 1001..1200:", sorted(interval - all_records))
     # Additional illustrations from the notes, outside the two search tables.
     verify((28163, 87, 103, 194, 1))
     verify((23437, 7, 307, 532, 3))
