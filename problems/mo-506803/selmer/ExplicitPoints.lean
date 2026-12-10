@@ -46,4 +46,18 @@ theorem point_1077 :
   refine ⟨53347632166704569, 19951725043411157,
     6828178854346832, 1373668736913171, ?_, ?_⟩ <;> norm_num
 
+set_option maxRecDepth 10000 in
+theorem parameter_1187 :
+    Squarefree (1187 : ℕ) ∧ Nat.Coprime 1187 290 ∧ 1000 < (1187 : ℕ) ∧
+      ¬ ∃ p q : ℤ, (1187 : ℤ) = 3 * p ^ 2 + q ^ 2 := by
+  exact ⟨by decide +kernel, by decide, by decide, exclude_norm 1187 3 (by decide)⟩
+
+theorem point_1187 :
+    ∃ A B C D : ℤ, D ≠ 0 ∧
+      A ^ 4 + B ^ 4 + C ^ 4 = 2 * (1187 : ℤ) ^ 2 * D ^ 4 := by
+  refine ⟨14181243078833089615711114174562682561031,
+    1714081485182340418892513728638875547351,
+    34427344541927628193480931294220350520482,
+    846258433228003925543317570387363468033, ?_, ?_⟩ <;> norm_num
+
 end NakaoExplicit

@@ -21,7 +21,7 @@ $$
 
 分母只含特定的一类素数。按比例计数时删去 $p\le1000$ 或 $p\mid290$ 不影响结果。这个下界不适用于所有合数，也没有给出最大例外素数。任意有限组斜率仍会漏掉一些素数，见[固定曲线障碍](../geometry/finite-curves.md)。
 
-此外，$1001\le n\le1200$ 中的 38 个 H3 参数均有存在性证书。[逐例验算](audit.py)只需要局部点横坐标和斜率。前两轮找到了 23 组整数坐标。第三轮用 PARI/GP 分别从斜率 $-21/16$ 和 $-29/21$ 上的有理点重建了 $n=1151,1077$ 的整数解，区间内合计 25 组，余下 13 个参数已有存在性证书。区间外的 $n=154187$ 在斜率 $3$ 上给出 $(2781,821,6002,13)$。这三例的全部 H3 前提和原始整数等式见 [ExplicitPoints.lean](ExplicitPoints.lean)。对含任意指定奇数个素因子的无穷族，另有[精确矩阵公式](composite.md)。[替换引理](replacement.md)说明把一个素因子换成一组奇数个素因子后，Selmer 维数如何变化。
+此外，$1001\le n\le1200$ 中的 38 个 H3 参数均有存在性证书。[逐例验算](audit.py)只需要局部点横坐标和斜率。前两轮找到了 23 组整数坐标。第三轮用 PARI/GP 分别从斜率 $-21/16$ 和 $-29/21$ 上的有理点重建了 $n=1151,1077$ 的整数解，加上相对四下降重建的 $n=1187$，区间内合计 26 组，余下 12 个参数已有存在性证书。[1187 的重建与经典解析证明](Analytic1187.md)。区间外的 $n=154187$ 在斜率 $3$ 上给出 $(2781,821,6002,13)$。这四例的全部 H3 前提和原始整数等式见 [ExplicitPoints.lean](ExplicitPoints.lean)。对含任意指定奇数个素因子的无穷族，另有[精确矩阵公式](composite.md)。[替换引理](replacement.md)说明把一个素因子换成一组奇数个素因子后，Selmer 维数如何变化。
 
 **证据层次。** [Cover.lean](Cover.lean) 在 Lean 4.33.1 中证明了原方程和覆盖方程之间的双向整数变换。下面的有限群、剩余类和密度计算由整数程序复核。由低维 Selmer 群推出有理点引用 [Colliot-Thélène 与 Skorobogatov，推论 1.3(ii)，第 6 页](https://arxiv.org/pdf/2612.02859#page=6)，它使用了 [OpenAI 的低余秩预印本，定理 1.1](https://github.com/openai/math/blob/main/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-October-6-2026/build/sections/01-introduction.tex#L54-L71)。这一步依赖文献所述结果。这里没有重新验证该长篇解析证明，整段论证也没有在 Lean 中形式化。无需这项文献假设，仍可直接核验所列 Selmer 群的维数和目标类的局部条件。
 
