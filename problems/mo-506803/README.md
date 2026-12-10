@@ -55,6 +55,14 @@ $$1^4+12^4+41^4=2\,846\,498=2\cdot1193^2.$$
 
 在一个有理圆锥参数族中，即使三项都是局部范数，原来的两条二次方程仍可能在同一处失败。$n=1019$ 和素数 $67$ 给出可手算的例子，有限域上的矛盾已由 Lean 核验。[范数计算](descent/EvenNorms.md) · [Lean 核验](descent/EvenNorms.lean)
 
+## 后续的固定系数与系数族
+
+对每个合格 $n$，商曲面 $x^4+y^4+Z^2=2n^2D^4$ 都有 Zariski 稠密的有理点。可使 $Z=hC^2$，其中平方自由 $h$ 的新素因子至多三个，均可超过任给的界。原题要求 $h=1$。[固定系数商曲面](geometry/FixedCoefficientQuotient.md) · [筛法细节](construct/FiveSplitPrimes.md)
+
+在固定斜率 $39/14$，对文中指定素数类的任意多个素数之积，一个由互相 Legendre 符号定义的矩阵给出精确的二阶 Selmer 维数。行列式条件成立时可推出原曲面有点。另有无需互符号条件的三素数族，以及从 $n=1019$ 得到的可逐个检验的素数族。[任意长度的乘积](selmer/AllSubsetProducts.md) · [三个素数的同类乘积](selmer/SameClassProducts.md) · [从 1019 得到的素数族](selmer/PrimeClassFrom1019.md)
+
+对于 $n=1019$，四下降还把一些处处局部有点的纤维严格判为没有有理点，另有两条二阶 Selmer 维数为 5 的纤维可推出有理点。一个固定斜率失败只排除这条纤维。[逐纤维证书](selmer/Fixed1019FourthDescent.md) · [为何所需斜率高度可以无界](geometry/HeightObstruction.md)
+
 ## 构造和缺口
 
 取整数 $m,t$，令
