@@ -2,6 +2,7 @@
 from ast import literal_eval
 from math import gcd, isqrt
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parent
 
@@ -28,6 +29,28 @@ def verify(row):
     even = [x for x in (a, b, c) if x % 2 == 0]
     require(d % 2 == 1 and len(even) == 1 and (even[0] + 1 - n) % 4 == 0,
             ("2-adic congruence", row))
+
+
+def reconstructed_parameters():
+    path = ROOT / "selmer" / "Reconstructed.lean"
+    row_pattern = re.compile(r"^\s*⟨(\d+), (-?\d+), (\d+), (\d+), (\d+), (\d+), (\d+)⟩[,]?[\]]?$")
+    parameters = []
+    for line in path.read_text(encoding="utf8").splitlines():
+        match = row_pattern.fullmatch(line)
+        if not match:
+            continue
+        n, a, b, x, y, z, d = map(int, match.groups())
+        verify((n, x, y, z, d))
+        h = a*a - 2*a*b - b*b
+        k, g = h + 4*b*b, 4*a*a - h
+        U, V = a*(a+b), b*(a-b)
+        require(gcd(a,b) == 1 and b > 0, ("slope", n))
+        # Taking absolute values in the search can exchange the sum and difference.
+        require(any(h*u*u == -g*z*z + 4*n*U*d*d and h*v*v == k*z*z - 4*n*V*d*d
+                    for u,v in ((x+y,x-y), (x-y,x+y))), ("fibre", n))
+        parameters.append(n)
+    require(parameters == sorted(set(parameters)) and len(parameters) == 821, "reconstructed labels")
+    return set(parameters)
 
 
 def main():
@@ -64,10 +87,15 @@ def main():
     ]
     for row in elliptic_points:
         verify(row)
-    all_records = sample | {row[0] for row in elliptic_points}
+    batch = reconstructed_parameters()
+    all_records = sample | batch | {row[0] for row in elliptic_points}
     require(len(interval & all_records) == 26, "updated interval coverage")
     print("Interval covered by all witness sets:", len(interval & all_records), "of", len(interval))
     print("Missing integer coordinates in 1001..1200:", sorted(interval - all_records))
+    full = all_records | {28163, 23437}
+    total_explicit = len({n for n in full if 1001 <= n <= 100000})
+    require(total_explicit == 844, ("explicit interval total", total_explicit))
+    print("Reconstructed table:", len(batch), "distinct explicit inputs across all records:", total_explicit)
     # Additional illustrations from the notes, outside the two search tables.
     verify((28163, 87, 103, 194, 1))
     verify((23437, 7, 307, 532, 3))

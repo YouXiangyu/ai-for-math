@@ -35,6 +35,16 @@ $1001\le n\le100000$ 中共有 21094 个满足 H3 前提的整数。每个参数
 python -B audit.py --upper 100000 --summary interval-certificates.json.gz
 ```
 
+## 821 组可直接验证的整数坐标
+
+批量见证表保留 $n$、斜率分子和分母、四个整数坐标。821 个不同参数都通过逐组验证，与项目旧记录去重后，$1001\le n\le100000$ 内共有 844 个参数具备显式整数解。[Lean 见证表](Reconstructed.lean) · [整数复算](../verify_all.py)
+
+在 Windows 上，把下行中的项目路径换成本地已配置 Lean 4.33.1 和相应 Mathlib 的 Lake 项目。脚本编译原有资格引理，随后让内核逐组检查平方自由、与 290 互素、范围、非 Eisenstein 范数和原式。运行前请保证对应的 `lake` 已在 PATH 中。[PowerShell 复算入口](check_reconstructed.ps1)
+
+```powershell
+.\check_reconstructed.ps1 -LakeProject 'D:\path\to\formal-conjectures'
+```
+
 ## 固定纤维的四下降结果
 
 斜率 $-137/120$ 的全部局部条件可直接检验。对其中一个可解素数类，三个显式二次剩余符号就可判定所需的 Cassels 配对。这个类在全体素数中的密度为 $1/8192$，每个素数均为 $2\bmod3$。三个具体系数 $14867,66587,1122467$ 各自在这条纤维上均无有理点，它们的乘积却在同一纤维上有点。[素数判据](ExplicitPrimeClass.md) · [配对计数](PrimePairingDensity.md) · [奇数个素因子的乘积](OddProductPairings.md)
