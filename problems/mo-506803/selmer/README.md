@@ -25,14 +25,14 @@ $$
 
 **证据层次。** [Cover.lean](Cover.lean) 在 Lean 4.33.1 中证明了原方程和覆盖方程之间的双向整数变换。下面的有限群、剩余类和密度计算由整数程序复核。由低维 Selmer 群推出有理点引用 [Colliot-Thélène 与 Skorobogatov，推论 1.3(ii)，第 6 页](https://arxiv.org/pdf/2612.02859#page=6)，它使用了 [OpenAI 的低余秩预印本，定理 1.1](https://github.com/openai/math/blob/main/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-October-6-2026/build/sections/01-introduction.tex#L54-L71)。这一步依赖文献所述结果。这里没有重新验证该长篇解析证明，整段论证也没有在 Lean 中形式化。无需这项文献假设，仍可直接核验所列 Selmer 群的维数和目标类的局部条件。
 
-## 逐例覆盖到 10000
+## 逐例覆盖到 100000
 
-$1001\le n\le10000$ 中共有 1816 个满足 H3 前提的整数。每个参数都有一条具体斜率，以及生成各处局部 Kummer 像所需的横坐标。独立程序从原始数据重算坏素数、局部像、覆盖类和整个二阶 Selmer 群的阶。由以上引用的推论 1.3(ii)，每个参数都有整数解。每一行给出存在性证书；显式四次方坐标另行记录。[压缩证书数据](interval-certificates.json.gz) · [独立验证器](audit.py)
+$1001\le n\le100000$ 中共有 21094 个满足 H3 前提的整数。每个参数都有一条具体斜率，以及生成各处局部 Kummer 像所需的横坐标。独立程序从原始数据重算坏素数、局部像、覆盖类和整个二阶 Selmer 群的阶。由以上引用的推论 1.3(ii)，每个参数都有整数解。每一行给出存在性证书；显式四次方坐标另行记录。[压缩证书数据](interval-certificates.json.gz) · [独立验证器](audit.py)
 
 在本目录运行下列命令可重算完整区间。省略 `--summary` 可查看每个参数的斜率和 Selmer 群阶。
 
 ```sh
-python -B audit.py --upper 10000 --summary interval-certificates.json.gz
+python -B audit.py --upper 100000 --summary interval-certificates.json.gz
 ```
 
 ## 1. 从原式到椭圆曲线
