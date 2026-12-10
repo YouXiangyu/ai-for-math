@@ -35,6 +35,8 @@ $1001\le n\le100000$ 中共有 21094 个满足 H3 前提的整数。每个参数
 python -B audit.py --upper 100000 --summary interval-certificates.json.gz
 ```
 
+若要重新寻找证书，可另选一个输出文件，运行 `python -B generate_interval.py --upper 100000 --height 4000 new-certificates.json.gz`。程序复算每条命中的局部数据，定期写入检查点。达到高度上限时会列出剩余参数。再次使用该输出文件可继续补充。[区间生成器](generate_interval.py)
+
 ## 821 组可直接验证的整数坐标
 
 批量见证表保留 $n$、斜率分子和分母、四个整数坐标。821 个不同参数都通过逐组验证，与项目旧记录去重后，$1001\le n\le100000$ 内共有 844 个参数具备显式整数解。[Lean 见证表](Reconstructed.lean) · [整数复算](../verify_all.py)
