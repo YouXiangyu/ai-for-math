@@ -1,14 +1,15 @@
 """Recover the full 2-Selmer size from local x-coordinates without using selmer.py.
 
 No matrix entries, ranks, or prime lists from the search are trusted.
-Only Python's integer arithmetic is used. Run python -B audit.py [witnesses.json].
+Only Python's integer arithmetic is used. Supply --upper and a certificate file for a longer interval.
 """
+import argparse
 from collections import Counter
+import gzip
 from fractions import Fraction
 from math import gcd, isqrt, prod
 from pathlib import Path
 import json
-import sys
 
 
 def require(ok, *msg):
@@ -129,15 +130,28 @@ def verify(entry):
 
 
 def main():
-    path = Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).with_name('witnesses.json')
-    rows = json.loads(path.read_text(encoding='utf8'))
-    target = [n for n in range(1001,1201) if eligible(n)]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", nargs="?", type=Path, default=Path(__file__).with_name("witnesses.json"))
+    parser.add_argument("--upper", type=int, default=1200, help="inclusive end of the interval starting at 1001")
+    parser.add_argument("--summary", action="store_true", help="print only totals after full verification")
+    args = parser.parse_args()
+    if args.upper < 1001:
+        parser.error("--upper must be at least 1001")
+    if args.path.suffix == ".gz":
+        with gzip.open(args.path, "rt", encoding="utf8") as stream:
+            rows = json.load(stream)
+    else:
+        rows = json.loads(args.path.read_text(encoding="utf8"))
+    target = [n for n in range(1001, args.upper + 1) if eligible(n)]
     require([e['n'] for e in rows]==target,'interval mismatch')
     hist = Counter()
     for entry in rows:
         size,bad = verify(entry)
         hist[size]+=1
-        print(entry['n'],str(entry['a'])+'/'+str(entry['b']),bad,size)
+        if not args.summary:
+            print(entry['n'],str(entry['a'])+'/'+str(entry['b']),bad,size)
+    if args.summary:
+        print("Verified interval:", 1001, args.upper)
     print('H3 inputs:',len(rows),'Selmer-size counts:',dict(hist))
 
 

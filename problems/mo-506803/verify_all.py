@@ -52,6 +52,8 @@ def main():
     require(counts == (8, 19, 27, 38, 23), ("counts", counts))
     print("First two rounds (public, search, total, eligible in range, covered):", counts)
     elliptic_points = [
+        (1077, 53347632166704569, 19951725043411157,
+         6828178854346832, 1373668736913171),
         (1151, 495394103300299489671, 359112339561151825750,
          276825610300094243587, 13293019390032218681),
         (154187, 2781, 821, 6002, 13),
@@ -59,7 +61,7 @@ def main():
     for row in elliptic_points:
         verify(row)
     all_records = sample | {row[0] for row in elliptic_points}
-    require(len(interval & all_records) == 24, "updated interval coverage")
+    require(len(interval & all_records) == 25, "updated interval coverage")
     print("Interval covered by all witness sets:", len(interval & all_records), "of", len(interval))
     print("Missing integer coordinates in 1001..1200:", sorted(interval - all_records))
     # Additional illustrations from the notes, outside the two search tables.
