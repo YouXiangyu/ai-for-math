@@ -43,6 +43,12 @@ $$1^4+12^4+41^4=2\,846\,498=2\cdot1193^2.$$
 
 ## 第三轮的证明稿
 
+给定正的非平方系数 $n$，只要 $X_n$ 已有一个有理点，就能通过有限次有理平方检验找到一条正秩纤维。原曲面上的有理点由此 Zariski 稠密，并具有 Hilbert 性质。收缩不等式已用 Lean 核验，终止性使用 Faltings 定理。这个结果的输入需要一组该系数的解。[正秩与算法](geometry/PositiveRank.md) · [稠密性证明](geometry/DensityFromPoint.md) · [收缩核验](geometry/Contraction.lean)
+
+对于每个合格的 $n$ 和任意有限组指定地方，可以选到无穷多条斜率，覆盖在这些地方和 $H$ 以外的全部地方均可解，至多四个不同素数处可能失败。证明稿使用两次圆锥束构造和加权筛。四处仍可能失败，估计也没有给出这些纤维的 Selmer 维数。[统一四处界](descent/UniversalFour.md)
+
+给定合格 $c$ 和任一指定二次数域，有无穷多个有解的平方自由倍数 $n=ch$，其中 $h$ 的所有素因子在该域分裂，也可全部大于任给的界。结论保留了乘子 $h$。[分裂乘子构造](construct/ChosenQuadraticField.md)
+
 对于 $n=1177p$，一组可以逐个素数检验的同余和平方剩余条件保证 $X_n$ 有有理点。满足判据的 $p$ 在全体素数中的密度为 $1/512$。证明使用 Cassels 配对、Smith 的扭曲公式以及近期低余秩定理。整段证明仍是研究稿。脚本复算有限 Selmer 群和基准配对。[证明和判据](selmer/FourthDescentFamily.md) · [复算脚本](selmer/verify_fourth_slope.py)
 
 对 $n=c(t^2+3)$，若 $c$ 是正有理数，原方程在 $\mathbf Q(t)$ 上有点当且仅当 $c=u^2+3v^2$ 对某对有理数 $u,v$ 成立。其余 $c$ 的通用曲面指数为 2。这个结论讨论参数公式，特定整数值仍可有解。另有一条判据刻画何时能在实数子域上用支配有理映射连接两个系数曲面。[参数公式与指数](geometry/ScaledEisenstein.md) · [不同系数之间的映射](geometry/DifferentCoefficients.md)
